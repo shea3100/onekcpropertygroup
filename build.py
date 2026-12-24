@@ -5,6 +5,7 @@ Run `python3 build.py` after editing anything in this file, then commit the
 regenerated .html files.
 """
 
+import json
 import os
 
 SITE = "One KC Property Group, LLC"
@@ -14,7 +15,7 @@ PHONE_TEL = "+19136087312"
 MAINTENANCE_EMAIL = "maintenance@onekcpropertygroup.com"
 LEASING_EMAIL = "leasing@onekcpropertygroup.com"
 
-CSS_VERSION = "8"
+CSS_VERSION = "15"
 
 # --------------------------------------------------------------------------
 # Photography — free-to-use images from Unsplash, served from their CDN.
@@ -37,74 +38,29 @@ IMG_INTERIOR_WIDE = photo("1616137422495-1e9e46e2aa77", 1800)
 IMG_INTERIOR_2 = photo("1616137148650-4aa14651e02b", 1000)
 IMG_CONTACT_HEAD = photo("1751050743813-03d46859896c", 1800)
 
-BRAND_MARK = """<svg class="brand-mark" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One KC Property Group">
-        <defs>
-          <linearGradient id="okcMark" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#5fb0f2"/>
-            <stop offset="55%" stop-color="#2f8ae4"/>
-            <stop offset="100%" stop-color="#0f5aa8"/>
-          </linearGradient>
-        </defs>
-        <path d="M24 3.2 46 20.4v21.2a3.2 3.2 0 0 1-3.2 3.2H5.2A3.2 3.2 0 0 1 2 41.6V20.4Z" fill="url(#okcMark)"/>
-        <path d="M24 3.2 46 20.4H2Z" fill="#ffffff" opacity=".16"/>
-        <circle cx="24" cy="25.4" r="4.3" fill="#ffffff"/>
-        <path d="M22.1 28.4h3.8l1.1 8.4a1 1 0 0 1-1 1.1h-4a1 1 0 0 1-1-1.1Z" fill="#ffffff"/>
-      </svg>"""
+# Logo files live in /images. Keep the favicon address the same if the artwork
+# changes: Google asks for a stable URL.
+LOGO = ('<img class="logo" src="/images/logo-horizontal.svg" width="308" height="54" '
+        'alt="One KC Property Group">')
+LOGO_FOOTER = ('<img class="logo-foot" src="/images/logo-stacked-white.svg" width="250" height="124" '
+               'alt="One KC Property Group">')
 
-FAVICON = (
-    "data:image/svg+xml,"
-    "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E"
-    "%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E"
-    "%3Cstop offset='0%25' stop-color='%235fb0f2'/%3E"
-    "%3Cstop offset='100%25' stop-color='%230f5aa8'/%3E"
-    "%3C/linearGradient%3E%3C/defs%3E"
-    "%3Cpath d='M24 3.2 46 20.4v21.2a3.2 3.2 0 0 1-3.2 3.2H5.2A3.2 3.2 0 0 1 2 41.6V20.4Z' fill='url(%23g)'/%3E"
-    "%3Ccircle cx='24' cy='25.4' r='4.3' fill='%23fff'/%3E"
-    "%3Cpath d='M22.1 28.4h3.8l1.1 8.4a1 1 0 0 1-1 1.1h-4a1 1 0 0 1-1-1.1Z' fill='%23fff'/%3E"
-    "%3C/svg%3E"
-)
-
-# Inline icons (stroke style, inherit currentColor)
-ICON_DOC = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
-            'stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/>'
-            '<path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>')
-
-ICON_CHAT = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
-             'stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12Z"/>'
-             '<path d="M9 11h6"/><path d="M9 14.5h3.5"/></svg>')
-
-ICON_HOME = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
-             'stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/>'
-             '<path d="M5 9.6V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.6"/><path d="M10 21v-6h4v6"/></svg>')
-
-ICON_SHIELD = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
-               'stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.4-3 7.9-7 9-4-1.1-7-4.6-7-9V6Z"/>'
-               '<path d="m9 12 2 2 4-4"/></svg>')
-
-ICON_TAG = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
-            'stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 13.3 13.3 20.5a2 2 0 0 1-2.8 0l-7-7A2 2 0 0 1 3 12V5a2 2 0 0 1 2-2h7a2 2 0 0 1 1.4.6l7.1 7.1a2 2 0 0 1 0 2.6Z"/>'
-            '<circle cx="8" cy="8" r="1.4"/></svg>')
-
-ICON_CAMERA = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
-               'stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/>'
-               '<circle cx="12" cy="13.5" r="3.4"/></svg>')
-
-ICON_SCALE = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
-              'stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16"/><path d="M6 20h12"/>'
-              '<path d="M5 8h14"/><path d="m5 8-2.5 5a2.8 2.8 0 0 0 5 0Z"/><path d="m19 8-2.5 5a2.8 2.8 0 0 0 5 0Z"/></svg>')
-
-ICON_CLOCK = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
-              'stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.2 2"/></svg>')
+# The four-pane window from the logo. Used as the site's one small symbol.
+WINDOW = ('<svg class="win" viewBox="0 0 26 26" aria-hidden="true"><path d="M0 0h12v12H0zM14 0h12v12H14zM0 14h12v12H0zM14 14h12v12H14z"/></svg>')
 
 RESIDENT_PORTAL = "https://renter.turbotenant.com/"
 
 NAV = [
     ("/", "Home"),
-    ("/requirements/", "Application Requirements"),
-    ("/faq/", "FAQ"),
+    # A list instead of an address makes a drop-down menu.
+    ([
+        ("/requirements/", "Application Requirements"),
+        ("/faq/", "FAQ"),
+        (RESIDENT_PORTAL, "Resident Portal"),
+    ], "Residents"),
+    ("/owners/", "Owners"),
     ("/about/", "About Us"),
     ("/contact/", "Contact"),
-    (RESIDENT_PORTAL, "Resident Portal"),
 ]
 
 
@@ -117,6 +73,13 @@ def canonical(url_path):
 
 def shell(url_path, title, description, body):
     def nav_link(href, label):
+        if isinstance(href, list):
+            cls = ' class="active"' if url_path in [h for h, _ in href] else ""
+            links = "\n".join("    " + nav_link(h, t) for h, t in href)
+            return ('        <li class="has-sub">\n'
+                    '          <button type="button"{} aria-expanded="false" aria-controls="sub-{}">{}</button>\n'
+                    '          <ul id="sub-{}">\n{}\n          </ul>\n        </li>'
+                    .format(cls, label.lower(), label, label.lower(), links))
         if href.startswith("http"):
             return ('        <li><a class="external" href="{}" rel="noopener">{}</a></li>'
                     .format(href, label))
@@ -142,7 +105,8 @@ def shell(url_path, title, description, body):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v={CSS_VERSION}">
-<link rel="icon" href="{FAVICON}">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body>
 
@@ -156,11 +120,7 @@ def shell(url_path, title, description, body):
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/">
-      {BRAND_MARK}
-      <span class="brand-text">
-        <span class="brand-name">One KC Property Group</span><br>
-        <span class="brand-sub">Kansas City Rentals</span>
-      </span>
+      {LOGO}
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <nav class="main-nav" id="main-nav">
@@ -179,8 +139,7 @@ def shell(url_path, title, description, body):
     <div class="footer-grid">
       <div>
         <div class="footer-brand">
-          {BRAND_MARK}
-          <span class="brand-name">One KC Property Group</span>
+          {LOGO_FOOTER}
         </div>
         <p style="margin:0;max-width:38ch">A family-owned property management company renting quality homes across the Kansas City metro since 2022.</p>
       </div>
@@ -188,10 +147,16 @@ def shell(url_path, title, description, body):
         <h4>Pages</h4>
         <ul>
           <li><a href="/">Home</a></li>
-          <li><a href="/requirements/">Application Requirements</a></li>
-          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/owners/">Owners</a></li>
           <li><a href="/about/">About Us</a></li>
           <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Residents</h4>
+        <ul>
+          <li><a href="/requirements/">Application Requirements</a></li>
+          <li><a href="/faq/">FAQ</a></li>
           <li><a href="{RESIDENT_PORTAL}" rel="noopener">Resident Portal</a></li>
         </ul>
       </div>
@@ -206,6 +171,7 @@ def shell(url_path, title, description, body):
     </div>
     <div class="footer-bottom">
       <span>&copy; <span id="year">2026</span> {SITE}. All rights reserved.</span>
+      <span>Photos are illustrative, not specific listings</span>
       <span class="eho">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
         Equal Housing Opportunity
@@ -222,6 +188,17 @@ def shell(url_path, title, description, body):
     var open = nav.classList.toggle('open');
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
   }});
+  var sub = document.querySelector('.has-sub');
+  var subBtn = sub.querySelector('button');
+  function setSub(open) {{
+    sub.classList.toggle('open', open);
+    subBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }}
+  subBtn.addEventListener('click', function () {{ setSub(!sub.classList.contains('open')); }});
+  document.addEventListener('click', function (e) {{ if (!sub.contains(e.target)) setSub(false); }});
+  document.addEventListener('keydown', function (e) {{
+    if (e.key === 'Escape' && sub.classList.contains('open')) {{ setSub(false); subBtn.focus(); }}
+  }});
 </script>
 
 </body>
@@ -229,37 +206,87 @@ def shell(url_path, title, description, body):
 """
 
 
-def page_head(title, sub, image):
+def page_head(title, sub, image=None):
+    photo_tag = f'<img src="{image}" alt="" loading="eager">' if image else ""
     return f"""
-<div class="page-head">
-  <img src="{image}" alt="" loading="eager">
+<div class="page-head{"" if image else " no-photo"}">
   <div class="wrap">
-    <h1>{title}</h1>
-    <p>{sub}</p>
+    <div>
+      <h1>{title}</h1>
+      <p>{sub}</p>
+    </div>
+    {photo_tag}
   </div>
 </div>
 """
 
 
-CTA_BAND = f"""
-<section class="cta">
+def closing(title, text):
+    """Night photo with call and email buttons, used at the end of most pages."""
+    return f"""
+<section class="night night-short">
   <img src="{IMG_DUSK_HOME}" alt="" loading="lazy">
   <div class="wrap">
-    <h2>Questions about a property?</h2>
-    <p>Reach out and we will get back to you. We are happy to walk you through the
-    application process before you pay a fee.</p>
+    <h2>{title}</h2>
+    <p>{text}</p>
     <div class="btn-row">
-      <a class="btn btn-light" href="mailto:{EMAIL}">Email Us</a>
-      <a class="btn btn-outline-light" href="tel:{PHONE_TEL}">{PHONE}</a>
+      <a class="btn btn-light" href="tel:{PHONE_TEL}">Call {PHONE}</a>
+      <a class="btn btn-outline-light" href="mailto:{EMAIL}">Email us</a>
     </div>
   </div>
 </section>
 """
 
 
+CTA_BAND = closing(
+    "Questions about a property?",
+    "Reach out and we will get back to you. We are happy to walk you through the "
+    "application process before you pay a fee.",
+)
+
+
 # --------------------------------------------------------------------------
 # Page bodies
 # --------------------------------------------------------------------------
+
+# Lights the "Five stops" houses from left to right, each time the street
+# scrolls into view. Visitors who turn off motion see them lit the whole time.
+HOME_SCRIPT = """
+<script>
+(function () {
+  if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var stops = [].slice.call(document.querySelectorAll('#steps li'));
+  var timers = [];
+  stops.forEach(function (s) { s.classList.remove('on'); });
+  var watch = new IntersectionObserver(function (seen) {
+    seen.forEach(function (e) {
+      var i = stops.indexOf(e.target);
+      if (!e.isIntersecting) {
+        clearTimeout(timers[i]);
+        timers[i] = 0;
+        e.target.classList.remove('on');
+      } else if (e.intersectionRatio >= 0.5 && !timers[i]) {
+        var wait = innerWidth > 980 ? 400 + i * 550 : 300;
+        timers[i] = setTimeout(function () { e.target.classList.add('on'); }, wait);
+      }
+    });
+  }, { threshold: [0, 0.5] });
+  stops.forEach(function (s) { watch.observe(s); });
+})();
+</script>
+"""
+
+# Tells Google the company name and which logo to use. Home page only.
+HOME_SCHEMA = '<script type="application/ld+json">\n' + json.dumps({
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "One KC Property Group",
+    "legalName": SITE,
+    "url": SITE_URL + "/",
+    "logo": SITE_URL + "/images/logo-square.png",
+    "email": EMAIL,
+    "telephone": PHONE_TEL,
+}, indent=2) + "\n</script>\n"
 
 HOME = f"""
 <div class="hero">
@@ -270,7 +297,7 @@ HOME = f"""
       <p>We keep our process simple and our expectations clear, so you know exactly
       what it takes to qualify before you apply.</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="/requirements/">Application Requirements</a>
+        <a class="btn btn-primary" href="/requirements/">See if you qualify</a>
         <a class="btn btn-ghost" href="/faq/">Read the FAQ</a>
       </div>
     </div>
@@ -281,78 +308,80 @@ HOME = f"""
   </div>
 </div>
 
-<div class="strip">
-  <div class="wrap">
-    <div><span class="num">7 yrs</span><span class="cap">Real estate experience</span></div>
-    <div><span class="num">$0</span><span class="cap">Hidden fees</span></div>
-    <div><span class="num">Dedicated</span><span class="cap">Property managers</span></div>
-    <div><span class="num">Fast</span><span class="cap">Maintenance response</span></div>
-  </div>
-</div>
+<div class="wrap"><div class="facts">
+  <div><b>$44</b><span>application fee per person. That's the whole fee.</span></div>
+  <div><b>600</b><span>minimum credit score. 600 to 639 needs a double deposit.</span></div>
+  <div><b>$0</b><span>in administration or lease preparation fees.</span></div>
+</div></div>
 
-<section>
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Before you apply</span>
-      <h2>Everything you need, published up front</h2>
-      <p class="lede">Income, credit, pets, deposits and the reasons an application can be
-      denied &mdash; all of it is on this site. Read through before submitting so there are
-      no surprises.</p>
-    </div>
-    <div class="cards">
-      <div class="card">
-        <div class="icon">{ICON_DOC}</div>
-        <h3>Application Requirements</h3>
-        <p>Application fee, proof of income, credit score bands, rental history, security
-        deposit, pets, renters insurance and disqualifying factors.</p>
-        <a class="more" href="/requirements/">View requirements &rarr;</a>
-      </div>
-      <div class="card">
-        <div class="icon">{ICON_CHAT}</div>
-        <h3>Frequently Asked Questions</h3>
-        <p>How long review takes, why there is an application fee, deposits, move-in
-        walkthroughs and what condition the home will be in.</p>
-        <a class="more" href="/faq/">Read the FAQ &rarr;</a>
-      </div>
-      <div class="card">
-        <div class="icon">{ICON_HOME}</div>
-        <h3>About Us</h3>
-        <p>A family-owned business since 2022, managing homes for local owners and renting
-        to residents across the metro.</p>
-        <a class="more" href="/about/">Learn about us &rarr;</a>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="street"><div class="wrap">
+  <h2>Five stops between you and the keys</h2>
+  <p>Here's the whole process, from your first look to move-in day.</p>
+  <ol class="steps" id="steps">
+    <li class="on"><svg viewBox="0 0 220 170" aria-hidden="true">
+      <path d="M24 86v84h160V86"/><path d="M150 64V26h18v44"/><path d="M8 88 104 34l96 54Z"/>
+      <path d="M82 76V62h44v14Z" class="w"/><path d="M40 170v-60M118 170v-60M30 110h98"/>
+      <path d="M66 170v-46h26v46" class="w"/><path d="M138 112h34v28h-34ZM155 112v28" class="w"/></svg>
+      <div class="t"><h3>Tour the home</h3><p>Find a home that fits your needs and see it in person.</p></div></li>
+    <li class="on"><svg viewBox="0 0 220 170" aria-hidden="true">
+      <path d="M12 108v62h192v-62"/><path d="M58 80V58h22v22"/><path d="M2 110 32 76h152l30 34Z"/>
+      <path d="M26 122h50v26H26ZM51 122v26" class="w"/><path d="M92 170v-46h24v46" class="w"/>
+      <path d="M134 170v-42h58v42M134 142h58M134 156h58"/></svg>
+      <div class="t"><h3>Apply</h3><p>Review the income, credit and pet requirements, then apply online.</p></div></li>
+    <li class="on"><svg viewBox="0 0 220 170" aria-hidden="true">
+      <path d="M100 100v70h104v-70"/><path d="M92 102 118 74h74l22 28Z"/>
+      <path d="M18 64v106h88V64"/><path d="M6 66 62 28l56 38Z"/>
+      <path d="M32 78h26v24H32ZM68 78h26v24H68Z" class="w"/><path d="M34 170v-40h56v40M34 144h56M34 157h56"/>
+      <path d="M120 170v-46h24v46" class="w"/><path d="M158 118h34v24h-34Z" class="w"/></svg>
+      <div class="t"><h3>Review</h3><p>We usually decide in 2 to 3 business days.</p></div></li>
+    <li class="on"><svg viewBox="0 0 220 170" aria-hidden="true">
+      <path d="M34 48v122h140V48"/><path d="M20 50 62 12h84l42 38Z"/><path d="M88 34V22h32v12Z" class="w"/>
+      <path d="M50 62h28v30H50ZM130 62h28v30h-28Z" class="w"/>
+      <path d="M22 116h164l-12-14H34Z"/><path d="M34 116v54M174 116v54"/>
+      <path d="M92 170v-42h26v42" class="w"/><path d="M50 128h28v24H50ZM132 128h28v24h-28Z" class="w"/></svg>
+      <div class="t"><h3>Move-in walkthrough</h3><p>We document the home's condition with photos and video, and share them with you.</p></div></li>
+    <li class="on"><svg viewBox="0 0 220 170" aria-hidden="true">
+      <path d="M26 92v78h164V92"/><path d="M142 40V12h18v28"/><path d="M12 94 58 30h100l46 64Z"/>
+      <path d="M56 78V60l14-12 14 12v18ZM132 78V60l14-12 14 12v18Z" class="w"/>
+      <path d="M42 112h32v28H42ZM142 112h32v28h-32Z" class="w"/>
+      <path d="M108 108a15 15 0 0 1 8 27.700l6 34.300H94l6-34.300a15 15 0 0 1 8-27.700Z" class="w"/></svg>
+      <div class="t"><h3>Keys</h3><p>Pay the deposit and first month, then move in.</p></div></li>
+  </ol>
+</div></section>
 
-<section class="alt">
-  <div class="wrap split">
-    <div>
-      <span class="eyebrow">How we work</span>
-      <h2>Straightforward terms, and no surprise fees</h2>
-      <p class="lede">Because we are family run, the person you speak with is the person
-      handling your home. We keep our portfolio at a size we can genuinely stay on top of.</p>
-      <div class="cards cards-4" style="margin-top:28px">
-        <div class="card">
-          <div class="icon">{ICON_TAG}</div>
-          <h3>No surprise fees</h3>
-          <p style="margin:0">No administration or lease preparation fees, and no monthly tenant
-          benefit packages beyond what is written in your lease.</p>
-        </div>
-        <div class="card">
-          <div class="icon">{ICON_CAMERA}</div>
-          <h3>Documented condition</h3>
-          <p style="margin:0">Every home is professionally cleaned before move-in and we share a
-          photo and video walkthrough with you.</p>
-        </div>
-      </div>
-    </div>
-    <img src="{IMG_INTERIOR_2}" alt="Interior of a rental home" loading="lazy">
+<section class="list"><div class="wrap">
+  <h2>No surprises after you apply</h2>
+  <div>
+    <a href="/requirements/"><h3>What it takes to qualify</h3><p>Income, credit, rental history, pets, deposits and the reasons we'd say no.</p>{WINDOW}</a>
+    <a href="/faq/"><h3>Common questions</h3><p>How long review takes, when deposits are due and what shape the home will be in.</p>{WINDOW}</a>
+    <a href="/about/"><h3>Who you're renting from</h3><p>A family business with 7 years in real estate, managing homes since 2022.</p>{WINDOW}</a>
+  </div>
+</div></section>
+
+<section class="fam">
+  <img src="{IMG_INTERIOR_WIDE}" alt="A bright living room that opens onto a white kitchen" loading="lazy">
+  <div>
+    <h2>The person you speak with is the person handling your home.</h2>
+    <dl>
+      <div><dt>We stay small on purpose</dt><dd>We only manage as many homes as we can genuinely stay on top of.</dd></div>
+      <div><dt>Clean when you get there</dt><dd>Every home is professionally cleaned before move-in.</dd></div>
+      <div><dt>Condition on record</dt><dd>You get a photo and video walkthrough, so nobody argues about it later.</dd></div>
+    </dl>
   </div>
 </section>
 
-{CTA_BAND}
-"""
+<section class="night">
+  <img src="{IMG_DUSK_HOME}" alt="" loading="lazy">
+  <div class="wrap">
+    <h2>Looking for a home in Kansas&nbsp;City?</h2>
+    <p>Tell us your move date, budget and preferred area. We'll let you know what's available and answer your questions before you apply.</p>
+    <div class="btn-row">
+      <a class="btn btn-light" href="tel:{PHONE_TEL}">Call {PHONE}</a>
+      <a class="btn btn-outline-light" href="mailto:{EMAIL}">Email us</a>
+    </div>
+  </div>
+</section>
+""" + HOME_SCRIPT + HOME_SCHEMA
 
 
 REQUIREMENTS = page_head(
@@ -361,11 +390,19 @@ REQUIREMENTS = page_head(
     "Application fees are non-refundable.",
     IMG_MODERN_HOME,
 ) + """
-<section>
-  <div class="wrap content">
+<div class="wrap"><div class="facts facts-4">
+  <div><b>3x</b><span>the monthly rent in verifiable gross household income.</span></div>
+  <div><b>600</b><span>minimum credit score.</span></div>
+  <div><b>$44</b><span>application fee per person, non-refundable.</span></div>
+  <div><b>2</b><span>pets at most, with a deposit and monthly pet rent.</span></div>
+</div></div>
 
-    <div class="block">
+<section>
+  <div class="wrap rules">
+
+    <div class="rule">
       <h2>Application Fee</h2>
+      <div>
       <ul>
         <li>Each application must be submitted with a <strong>non-refundable</strong>
         application fee, which is due at the time of submission.</li>
@@ -373,10 +410,12 @@ REQUIREMENTS = page_head(
         <li>Separate applications must be filled out for each occupant 18 years of age or older.</li>
         <li>There are no additional fees, such as administration or lease preparation fees.</li>
       </ul>
+      </div>
     </div>
 
-    <div class="block">
+    <div class="rule">
       <h2>Proof of Income</h2>
+      <div>
       <p>To qualify, the household must have a verifiable gross income equal to or greater
       than <strong>3 times</strong> the monthly rent.</p>
       <p>The following are required with your application:</p>
@@ -389,10 +428,12 @@ REQUIREMENTS = page_head(
       purposes &mdash; such as but not limited to investments, pension, Social Security,
       retirement, alimony, child support or maintenance &mdash; supporting documentation such
       as account statements, divorce decrees or court orders must be provided.</div>
+      </div>
     </div>
 
-    <div class="block">
+    <div class="rule">
       <h2>Credit Score</h2>
+      <div>
       <p>To qualify, residents must have a minimum credit score of <strong>600</strong>.</p>
       <table class="credit">
         <thead>
@@ -405,16 +446,20 @@ REQUIREMENTS = page_head(
           <tr><td>700+</td><td>Highly considered</td></tr>
         </tbody>
       </table>
+      </div>
     </div>
 
-    <div class="block">
+    <div class="rule">
       <h2>Rental History Verification</h2>
+      <div>
       <p>Previous landlord contact information is required. Failure to provide valid contact
       information may void the rental application.</p>
+      </div>
     </div>
 
-    <div class="block">
+    <div class="rule">
       <h2>Security Deposit</h2>
+      <div>
       <ul>
         <li>A security deposit is not collected if the application is denied.</li>
         <li>The standard security deposit is equal to one month of rent and is required
@@ -425,44 +470,53 @@ REQUIREMENTS = page_head(
         writing.</li>
         <li><strong>Tenant is required to move in within 25 days after signing the lease.</strong></li>
       </ul>
+      </div>
     </div>
 
-    <div class="block">
+    <div class="rule">
       <h2>Pets</h2>
+      <div>
       <p><strong>Two pet maximum</strong> on any One KC Property Group managed property.</p>
       <p>Pet deposits are non-refundable up to $500. <strong>Any portion of the pet deposit
       exceeding $500 is refundable.</strong></p>
       <div class="pet-grid">
         <div class="pet">
-          <strong>Dog over 35 lbs</strong>
-          <span>$500 pet deposit (non-refundable)</span>
-          <span>$50 monthly pet rent</span>
+          <h3>Dog over 35 lbs</h3>
+          <b>$500</b>
+          <span>non-refundable deposit</span>
+          <span>plus $50 monthly pet rent</span>
         </div>
         <div class="pet">
-          <strong>Dog under 35 lbs</strong>
-          <span>$300 pet deposit (non-refundable)</span>
-          <span>$30 monthly pet rent</span>
+          <h3>Dog under 35 lbs</h3>
+          <b>$300</b>
+          <span>non-refundable deposit</span>
+          <span>plus $30 monthly pet rent</span>
         </div>
         <div class="pet">
-          <strong>Cat</strong>
-          <span>$250 pet deposit (non-refundable)</span>
-          <span>$25 monthly pet rent</span>
+          <h3>Cat</h3>
+          <b>$250</b>
+          <span>non-refundable deposit</span>
+          <span>plus $25 monthly pet rent</span>
         </div>
       </div>
       <h3>Service or Support Animal</h3>
       <p>We are happy to accept service and emotional support animals with proper
       documentation. All deposits and fees will be waived.</p>
+      </div>
     </div>
 
-    <div class="block">
+    <div class="rule">
       <h2>Renters Insurance Requirements</h2>
+      <div>
       <p>Tenant is required to maintain renter&rsquo;s insurance, including general liability
       coverage in an amount not less than <strong>$100,000</strong>, at all times during the
       term of the lease and any renewal terms.</p>
+      </div>
     </div>
 
-    <div class="block">
+    <div class="rule">
       <h2>Reasons for Disqualification</h2>
+      <div>
       <p>In addition to the application requirements listed above, your application is subject
       to denial if any of the following has happened to you in the past:</p>
       <ul>
@@ -480,10 +534,12 @@ REQUIREMENTS = page_head(
         owner, manager or landlord-type agency as reported on the applicant&rsquo;s credit
         bureaus or otherwise disclosed.</li>
       </ul>
+      </div>
     </div>
 
-    <div class="block">
+    <div class="rule">
       <h2>Other Things to Consider Before Applying</h2>
+      <div>
       <ul>
         <li>We require a minimum 12-month lease. In winter months a longer lease term may be
         presented.</li>
@@ -499,16 +555,19 @@ REQUIREMENTS = page_head(
         applications will be presented to the property owner for approval or denial. In all
         scenarios, you will be notified regardless of the outcome.</li>
       </ul>
+      </div>
     </div>
 
-    <div class="block">
+    <div class="rule">
       <h2>Non-Discrimination Statement</h2>
+      <div>
       <p>One KC Property Group does not discriminate in the rental, lease, or negotiation for
       real property based on race, color, religion, sex, national origin, familial status, or
       handicap, and shall comply with all federal, state, and local laws concerning
       discrimination.</p>
       <p>One KC Property Group and the owners reserve the right to deny an applicant based on
       management or owner discretion so long as it is for a non-discriminatory reason.</p>
+      </div>
     </div>
 
   </div>
@@ -522,8 +581,11 @@ FAQ = page_head(
     IMG_INTERIOR_WIDE,
 ) + f"""
 <section>
-  <div class="wrap content">
+  <div class="wrap rules rules-faq">
 
+    <div class="rule">
+      <h2>Applying</h2>
+      <div>
     <details class="faq" open>
       <summary>How long does the application reviewing process take?</summary>
       <div class="answer">
@@ -531,7 +593,6 @@ FAQ = page_head(
         completed application submission.</p>
       </div>
     </details>
-
     <details class="faq">
       <summary>Why is there an application fee?</summary>
       <div class="answer">
@@ -541,7 +602,6 @@ FAQ = page_head(
         fee.</p>
       </div>
     </details>
-
     <details class="faq">
       <summary>How much is the security deposit?</summary>
       <div class="answer">
@@ -551,7 +611,18 @@ FAQ = page_head(
         prior to move-in unless otherwise agreed to in writing.</p>
       </div>
     </details>
+    <details class="faq">
+      <summary>Are there any additional monthly fees, such as a tenant benefit package, annual renewal fee, or administrative fee?</summary>
+      <div class="answer">
+        <p>No, we do not charge any additional fees unless they are outlined in the lease.</p>
+      </div>
+    </details>
+      </div>
+    </div>
 
+    <div class="rule">
+      <h2>Moving in</h2>
+      <div>
     <details class="faq">
       <summary>What do I need before move-in?</summary>
       <div class="answer">
@@ -568,7 +639,6 @@ FAQ = page_head(
         date with the leasing department.</p>
       </div>
     </details>
-
     <details class="faq">
       <summary>How do I move in?</summary>
       <div class="answer">
@@ -577,7 +647,6 @@ FAQ = page_head(
         inside the lockbox.</p>
       </div>
     </details>
-
     <details class="faq">
       <summary>Will the move-in condition be documented?</summary>
       <div class="answer">
@@ -586,7 +655,6 @@ FAQ = page_head(
         them within two weeks of your move-in date.</p>
       </div>
     </details>
-
     <details class="faq">
       <summary>Will the owner do any updating or extra cleaning before I move in?</summary>
       <div class="answer">
@@ -596,14 +664,12 @@ FAQ = page_head(
         move-in can be submitted through the maintenance portal for review.</p>
       </div>
     </details>
-
-    <details class="faq">
-      <summary>Are there any additional monthly fees, such as a tenant benefit package, annual renewal fee, or administrative fee?</summary>
-      <div class="answer">
-        <p>No, we do not charge any additional fees unless they are outlined in the lease.</p>
       </div>
-    </details>
+    </div>
 
+    <div class="rule">
+      <h2>Maintenance</h2>
+      <div>
     <details class="faq">
       <summary>How do I submit a maintenance request?</summary>
       <div class="answer">
@@ -615,7 +681,6 @@ FAQ = page_head(
         emergency maintenance line at <a href="tel:{PHONE_TEL}">{PHONE}</a>.</p>
       </div>
     </details>
-
     <details class="faq">
       <summary>What counts as a maintenance emergency?</summary>
       <div class="answer">
@@ -636,6 +701,8 @@ FAQ = page_head(
         </ul>
       </div>
     </details>
+      </div>
+    </div>
 
   </div>
 </section>
@@ -645,12 +712,10 @@ FAQ = page_head(
 ABOUT = page_head(
     "About Us",
     "A family-owned property management company serving the Kansas City metro since 2022.",
-    IMG_STREET,
 ) + f"""
 <section>
   <div class="wrap split">
     <div>
-      <span class="eyebrow">Our story</span>
       <h2>Family owned since 2022</h2>
       <p class="lede">One KC Property Group, LLC is a family-owned and operated property
       management company. We started in 2022 with a straightforward idea: manage rental homes
@@ -661,47 +726,113 @@ ABOUT = page_head(
       get reviewed quickly, maintenance requests reach a real person, and owners hear from us
       before there is a problem rather than after.</p>
     </div>
-    <img src="{IMG_LIVING_ROOM}" alt="Inside one of our rental homes" loading="lazy">
+    <img src="{IMG_LIVING_ROOM}" alt="A bright living room" loading="lazy">
   </div>
 </section>
 
 <section class="alt">
   <div class="wrap">
-    <div class="section-head center">
-      <span class="eyebrow">How we work</span>
-      <h2>What you can expect from us</h2>
-    </div>
-    <div class="cards cards-4">
-      <div class="card">
-        <div class="icon">{ICON_DOC}</div>
-        <h3>Clear expectations</h3>
-        <p style="margin:0">Our full application requirements are published on this site. You will
-        know whether you qualify before you pay an application fee.</p>
-      </div>
-      <div class="card">
-        <div class="icon">{ICON_TAG}</div>
-        <h3>No surprise fees</h3>
-        <p style="margin:0">No administration fees, no lease preparation fees, and no monthly
-        tenant benefit packages or renewal fees beyond what is written in your lease.</p>
-      </div>
-      <div class="card">
-        <div class="icon">{ICON_CAMERA}</div>
-        <h3>Documented condition</h3>
-        <p style="margin:0">Every home is professionally cleaned before move-in, and we complete a
-        documented walkthrough with photos and video that we share with you.</p>
-      </div>
-      <div class="card">
-        <div class="icon">{ICON_SCALE}</div>
-        <h3>Fair housing</h3>
-        <p style="margin:0">We comply with all federal, state and local fair housing laws and do not
-        discriminate in the rental, lease or negotiation for real property.</p>
-      </div>
-    </div>
+    <h2>What you can expect from us</h2>
+    <dl class="services">
+      <div><dt>{WINDOW}Clear expectations</dt><dd>Our full application requirements are published on this site. You will
+        know whether you qualify before you pay an application fee.</dd></div>
+      <div><dt>{WINDOW}No surprise fees</dt><dd>No administration fees, no lease preparation fees, and no monthly
+        tenant benefit packages or renewal fees beyond what is written in your lease.</dd></div>
+      <div><dt>{WINDOW}Documented condition</dt><dd>Every home is professionally cleaned before move-in, and we complete a
+        documented walkthrough with photos and video that we share with you.</dd></div>
+      <div><dt>{WINDOW}Fair housing</dt><dd>We comply with all federal, state and local fair housing laws and do not
+        discriminate in the rental, lease or negotiation for real property.</dd></div>
+    </dl>
   </div>
 </section>
 
 {CTA_BAND}
 """
+
+
+OWNERS = page_head(
+    "Property management for owners",
+    "We lease, maintain and look after your rental home in Kansas City, Kansas and nearby Kansas suburbs, and keep you informed.",
+    IMG_INTERIOR_2,
+) + f"""
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What we do for you</h2>
+      <p class="lede">From the first evaluation to the monthly statement, one team handles the
+      day-to-day work of your rental.</p>
+    </div>
+    <dl class="services">
+      <div><dt>{WINDOW}Property evaluation</dt><dd>Once the agreement is signed, we evaluate your property in detail. We identify needed repairs, note the features that will help it rent, and talk through your financial goals.</dd></div>
+      <div><dt>{WINDOW}Marketing</dt><dd>We advertise your home on Zillow, Apartments.com and other paid rental sites, at no cost to you.</dd></div>
+      <div><dt>{WINDOW}Leasing</dt><dd>We answer every phone and email inquiry, schedule and conduct all showings, and screen prospective tenants.</dd></div>
+      <div><dt>{WINDOW}Maintenance</dt><dd>Our experienced technicians and vendors handle routine repairs and emergencies.</dd></div>
+      <div><dt>{WINDOW}Inspections</dt><dd>We complete a walk-through inspection every year, and more often if you ask.</dd></div>
+      <div><dt>{WINDOW}Accounting statements</dt><dd>Each month you receive a statement of the property's income and expenses, by email, US Mail or fax.</dd></div>
+      <div><dt>{WINDOW}Evictions</dt><dd>If it comes to that, we manage the process from start to finish: court filings, hearings, tenant communication and debt collection, with a licensed attorney where one is required.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="alt" id="fees">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Three simple fees</h2>
+    </div>
+    <div class="fees">
+      <div>
+        <h3>Monthly management</h3>
+        <b>6%</b>
+        <span class="min">of the monthly rent, $75 minimum</span>
+        <p>Covers the routine management of your property. Our goal is to meet or exceed your
+        financial expectations.</p>
+      </div>
+      <div>
+        <h3>Leasing</h3>
+        <b>50%</b>
+        <span class="min">of the first month's rent, $400 minimum</span>
+        <p>Taken from the tenant's first month of rent. It pays the staff who work to get your
+        property rented as soon as possible.</p>
+      </div>
+      <div>
+        <h3>Account setup</h3>
+        <b>$100</b>
+        <span class="min">one time</span>
+        <p>Charged once, when we set up your account.</p>
+      </div>
+    </div>
+    <p class="note"><strong>Example:</strong> for a home that rents for $1,800 a month, management is
+    $108 a month, the leasing fee is $900 and account setup is $100 once.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split-text">
+    <h2>More help when you need it</h2>
+    <div>
+      <p class="lede">As a full-service company, we can also take care of:</p>
+      <ul class="extras">
+        <li>Lawn care</li>
+        <li>Snow removal</li>
+        <li>Mortgage payments</li>
+        <li>Insurance payments</li>
+        <li>Property tax payments</li>
+        <li>Year-end tax expense preparation</li>
+      </ul>
+    </div>
+    <h2>Our experience</h2>
+    <div>
+      <p class="lede">Our team brings over 20 years of combined property management experience, with a
+      focus on providing reliable service, responsive communication, and protecting property
+      owners' investments.</p>
+    </div>
+  </div>
+</section>
+
+""" + closing(
+    "Let's talk about your property",
+    "Tell us the address, whether it's occupied and what you'd like help with.",
+)
 
 
 CONTACT = page_head(
@@ -711,44 +842,52 @@ CONTACT = page_head(
     IMG_CONTACT_HEAD,
 ) + f"""
 <section>
-  <div class="wrap content">
-    <div class="contact-grid">
-      <div class="contact-item">
-        <div class="label">General inquiries</div>
-        <div class="value"><a href="mailto:{EMAIL}">{EMAIL}</a></div>
+  <div class="wrap">
+    <div class="reach">
+      <a href="tel:{PHONE_TEL}"><h2>Call us</h2><b>{PHONE}</b></a>
+      <a href="mailto:{EMAIL}"><h2>General inquiries</h2><b>{EMAIL}</b></a>
+    </div>
+    <div class="rules rules-contact">
+      <div class="rule">
+        <h2>Looking for a home</h2>
+        <div>
+          <a class="big" href="mailto:{LEASING_EMAIL}">{LEASING_EMAIL}</a>
+          <p>Questions about available homes, showings or your application.</p>
+        </div>
       </div>
-      <div class="contact-item">
-        <div class="label">Leasing inquiries</div>
-        <div class="value"><a href="mailto:{LEASING_EMAIL}">{LEASING_EMAIL}</a></div>
-        <p style="margin:10px 0 0;font-size:.93rem">Questions about available homes,
-        showings or your application.</p>
+      <div class="rule">
+        <h2>Current residents</h2>
+        <div>
+          <a class="big" href="mailto:{MAINTENANCE_EMAIL}">{MAINTENANCE_EMAIL}</a>
+          <p>This is our maintenance department. Submit maintenance requests through your
+          <a href="{RESIDENT_PORTAL}" rel="noopener">tenant portal</a>.</p>
+        </div>
       </div>
-      <div class="contact-item">
-        <div class="label">Phone</div>
-        <div class="value"><a href="tel:{PHONE_TEL}">{PHONE}</a></div>
+      <div class="rule">
+        <h2>Property owners</h2>
+        <div>
+          <a class="big" href="mailto:{EMAIL}">{EMAIL}</a>
+          <p>Ask about managing your rental home, or read about
+          <a href="/owners/">our services and fees</a>.</p>
+        </div>
       </div>
-      <div class="contact-item">
-        <div class="label">Maintenance department</div>
-        <div class="value"><a href="mailto:{MAINTENANCE_EMAIL}">{MAINTENANCE_EMAIL}</a></div>
-        <p style="margin:10px 0 0;font-size:.93rem">Current residents: submit maintenance
-        requests through your <a href="{RESIDENT_PORTAL}" rel="noopener">tenant portal</a>.</p>
-      </div>
-      <div class="contact-item">
-        <div class="label">Service area</div>
-        <div class="value">Kansas City metro</div>
+      <div class="rule">
+        <h2>Service area</h2>
+        <div><p class="big">Kansas City metro</p></div>
       </div>
     </div>
+  </div>
+</section>
 
-    <h2 style="margin-top:52px">Before you contact us</h2>
-    <p>Many questions are already answered on our
-    <a href="/requirements/">Application Requirements</a> and
-    <a href="/faq/">FAQ</a> pages &mdash; including application fees, income and credit
-    requirements, pet policy, deposits and move-in timelines.</p>
-
-    <div class="note">
-      <strong>Applying for a home?</strong> Please read the application requirements in full
+<section class="alt list">
+  <div class="wrap">
+    <h2>Before you contact us</h2>
+    <div>
+      <a href="/requirements/"><h3>Application Requirements</h3><p>Application fees, income and credit requirements, pet policy and deposits.</p>{WINDOW}</a>
+      <a href="/faq/"><h3>FAQ</h3><p>Review times, move-in steps and maintenance.</p>{WINDOW}</a>
+      <p class="note"><strong>Applying for a home?</strong> Please read the application requirements in full
       first. Application fees are non-refundable, and each occupant 18 or older must submit a
-      separate application.
+      separate application.</p>
     </div>
   </div>
 </section>
@@ -766,6 +905,9 @@ PAGES = [
     ("/faq/", "faq/index.html", "faq.html", "FAQ",
      "Frequently asked questions about applying to rent a home with One KC Property Group, including review times, fees, deposits and move-in.",
      FAQ),
+    ("/owners/", "owners/index.html", None, "Property Management for Owners",
+     "Property management for rental owners in Kansas City, Kansas and nearby Kansas suburbs: marketing, leasing, maintenance, inspections and monthly statements for 6% of rent.",
+     OWNERS),
     ("/about/", "about/index.html", "about.html", "About Us",
      "One KC Property Group is a family-owned property management company serving the Kansas City metro since 2022.",
      ABOUT),

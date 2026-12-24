@@ -15,6 +15,7 @@ No framework, no build tools required to make edits. `build.py` is optional
 | Home | `https://onekcpropertygroup.com/` |
 | Application Requirements | `https://onekcpropertygroup.com/requirements/` |
 | FAQ | `https://onekcpropertygroup.com/faq/` |
+| Owners | `https://onekcpropertygroup.com/owners/` |
 | About Us | `https://onekcpropertygroup.com/about/` |
 | Contact | `https://onekcpropertygroup.com/contact/` |
 
@@ -28,11 +29,15 @@ in this repo.
 ```
 index.html              Home page
 requirements/index.html Application Requirements
+owners/index.html       Owners
 faq/index.html          FAQ
 about/index.html        About Us
 contact/index.html      Contact
 
 styles.css              All styling for every page
+favicon.png             Icon for browser tabs and Google results (192x192)
+apple-touch-icon.png    Icon when saved to a phone home screen
+images/                 Logo files (logo-square.png is the one Google reads)
 build.py                Optional generator (see "Making changes")
 
 requirements.html       ┐
@@ -86,7 +91,7 @@ later will overwrite your direct edit. Pick one approach per change.
 ### Stylesheet cache
 
 `CSS_VERSION` near the top of `build.py` is appended to the stylesheet link
-(`/styles.css?v=8`). If you change `styles.css`, bump that number and rebuild —
+(`/styles.css?v=15`). If you change `styles.css`, bump that number and rebuild —
 otherwise returning visitors keep seeing the old design from their browser cache.
 
 ---

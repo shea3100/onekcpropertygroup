@@ -14,8 +14,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%235fb0f2'/%3E%3Cstop offset='100%25' stop-color='%230f5aa8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M24 3.2 46 20.4v21.2a3.2 3.2 0 0 1-3.2 3.2H5.2A3.2 3.2 0 0 1 2 41.6V20.4Z' fill='url(%23g)'/%3E%3Ccircle cx='24' cy='25.4' r='4.3' fill='%23fff'/%3E%3Cpath d='M22.1 28.4h3.8l1.1 8.4a1 1 0 0 1-1 1.1h-4a1 1 0 0 1-1-1.1Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css?v=15">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body>
 
@@ -29,33 +30,23 @@
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/">
-      <svg class="brand-mark" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One KC Property Group">
-        <defs>
-          <linearGradient id="okcMark" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#5fb0f2"/>
-            <stop offset="55%" stop-color="#2f8ae4"/>
-            <stop offset="100%" stop-color="#0f5aa8"/>
-          </linearGradient>
-        </defs>
-        <path d="M24 3.2 46 20.4v21.2a3.2 3.2 0 0 1-3.2 3.2H5.2A3.2 3.2 0 0 1 2 41.6V20.4Z" fill="url(#okcMark)"/>
-        <path d="M24 3.2 46 20.4H2Z" fill="#ffffff" opacity=".16"/>
-        <circle cx="24" cy="25.4" r="4.3" fill="#ffffff"/>
-        <path d="M22.1 28.4h3.8l1.1 8.4a1 1 0 0 1-1 1.1h-4a1 1 0 0 1-1-1.1Z" fill="#ffffff"/>
-      </svg>
-      <span class="brand-text">
-        <span class="brand-name">One KC Property Group</span><br>
-        <span class="brand-sub">Kansas City Rentals</span>
-      </span>
+      <img class="logo" src="/images/logo-horizontal.svg" width="308" height="54" alt="One KC Property Group">
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <nav class="main-nav" id="main-nav">
       <ul>
         <li><a href="/">Home</a></li>
-        <li><a href="/requirements/">Application Requirements</a></li>
-        <li><a href="/faq/">FAQ</a></li>
+        <li class="has-sub">
+          <button type="button" aria-expanded="false" aria-controls="sub-residents">Residents</button>
+          <ul id="sub-residents">
+            <li><a href="/requirements/">Application Requirements</a></li>
+            <li><a href="/faq/">FAQ</a></li>
+            <li><a class="external" href="https://renter.turbotenant.com/" rel="noopener">Resident Portal</a></li>
+          </ul>
+        </li>
+        <li><a href="/owners/">Owners</a></li>
         <li><a href="/about/">About Us</a></li>
         <li><a href="/contact/" class="active">Contact</a></li>
-        <li><a class="external" href="https://renter.turbotenant.com/" rel="noopener">Resident Portal</a></li>
       </ul>
     </nav>
     <a class="btn btn-primary btn-sm header-cta" href="/contact/">Get in touch</a>
@@ -64,52 +55,62 @@
 
 
 <div class="page-head">
-  <img src="https://images.unsplash.com/photo-1751050743813-03d46859896c?auto=format&fit=crop&w=1800&q=72" alt="" loading="eager">
   <div class="wrap">
-    <h1>Contact Us</h1>
-    <p>Questions about an application, a property, or managing your rental home? Reach out and we will get back to you.</p>
+    <div>
+      <h1>Contact Us</h1>
+      <p>Questions about an application, a property, or managing your rental home? Reach out and we will get back to you.</p>
+    </div>
+    <img src="https://images.unsplash.com/photo-1751050743813-03d46859896c?auto=format&fit=crop&w=1800&q=72" alt="" loading="eager">
   </div>
 </div>
 
 <section>
-  <div class="wrap content">
-    <div class="contact-grid">
-      <div class="contact-item">
-        <div class="label">General inquiries</div>
-        <div class="value"><a href="mailto:support@onekcpropertygroup.com">support@onekcpropertygroup.com</a></div>
+  <div class="wrap">
+    <div class="reach">
+      <a href="tel:+19136087312"><h2>Call us</h2><b>(913) 608-7312</b></a>
+      <a href="mailto:support@onekcpropertygroup.com"><h2>General inquiries</h2><b>support@onekcpropertygroup.com</b></a>
+    </div>
+    <div class="rules rules-contact">
+      <div class="rule">
+        <h2>Looking for a home</h2>
+        <div>
+          <a class="big" href="mailto:leasing@onekcpropertygroup.com">leasing@onekcpropertygroup.com</a>
+          <p>Questions about available homes, showings or your application.</p>
+        </div>
       </div>
-      <div class="contact-item">
-        <div class="label">Leasing inquiries</div>
-        <div class="value"><a href="mailto:leasing@onekcpropertygroup.com">leasing@onekcpropertygroup.com</a></div>
-        <p style="margin:10px 0 0;font-size:.93rem">Questions about available homes,
-        showings or your application.</p>
+      <div class="rule">
+        <h2>Current residents</h2>
+        <div>
+          <a class="big" href="mailto:maintenance@onekcpropertygroup.com">maintenance@onekcpropertygroup.com</a>
+          <p>This is our maintenance department. Submit maintenance requests through your
+          <a href="https://renter.turbotenant.com/" rel="noopener">tenant portal</a>.</p>
+        </div>
       </div>
-      <div class="contact-item">
-        <div class="label">Phone</div>
-        <div class="value"><a href="tel:+19136087312">(913) 608-7312</a></div>
+      <div class="rule">
+        <h2>Property owners</h2>
+        <div>
+          <a class="big" href="mailto:support@onekcpropertygroup.com">support@onekcpropertygroup.com</a>
+          <p>Ask about managing your rental home, or read about
+          <a href="/owners/">our services and fees</a>.</p>
+        </div>
       </div>
-      <div class="contact-item">
-        <div class="label">Maintenance department</div>
-        <div class="value"><a href="mailto:maintenance@onekcpropertygroup.com">maintenance@onekcpropertygroup.com</a></div>
-        <p style="margin:10px 0 0;font-size:.93rem">Current residents: submit maintenance
-        requests through your <a href="https://renter.turbotenant.com/" rel="noopener">tenant portal</a>.</p>
-      </div>
-      <div class="contact-item">
-        <div class="label">Service area</div>
-        <div class="value">Kansas City metro</div>
+      <div class="rule">
+        <h2>Service area</h2>
+        <div><p class="big">Kansas City metro</p></div>
       </div>
     </div>
+  </div>
+</section>
 
-    <h2 style="margin-top:52px">Before you contact us</h2>
-    <p>Many questions are already answered on our
-    <a href="/requirements/">Application Requirements</a> and
-    <a href="/faq/">FAQ</a> pages &mdash; including application fees, income and credit
-    requirements, pet policy, deposits and move-in timelines.</p>
-
-    <div class="note">
-      <strong>Applying for a home?</strong> Please read the application requirements in full
+<section class="alt list">
+  <div class="wrap">
+    <h2>Before you contact us</h2>
+    <div>
+      <a href="/requirements/"><h3>Application Requirements</h3><p>Application fees, income and credit requirements, pet policy and deposits.</p><svg class="win" viewBox="0 0 26 26" aria-hidden="true"><path d="M0 0h12v12H0zM14 0h12v12H14zM0 14h12v12H0zM14 14h12v12H14z"/></svg></a>
+      <a href="/faq/"><h3>FAQ</h3><p>Review times, move-in steps and maintenance.</p><svg class="win" viewBox="0 0 26 26" aria-hidden="true"><path d="M0 0h12v12H0zM14 0h12v12H14zM0 14h12v12H0zM14 14h12v12H14z"/></svg></a>
+      <p class="note"><strong>Applying for a home?</strong> Please read the application requirements in full
       first. Application fees are non-refundable, and each occupant 18 or older must submit a
-      separate application.
+      separate application.</p>
     </div>
   </div>
 </section>
@@ -120,20 +121,7 @@
     <div class="footer-grid">
       <div>
         <div class="footer-brand">
-          <svg class="brand-mark" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One KC Property Group">
-        <defs>
-          <linearGradient id="okcMark" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#5fb0f2"/>
-            <stop offset="55%" stop-color="#2f8ae4"/>
-            <stop offset="100%" stop-color="#0f5aa8"/>
-          </linearGradient>
-        </defs>
-        <path d="M24 3.2 46 20.4v21.2a3.2 3.2 0 0 1-3.2 3.2H5.2A3.2 3.2 0 0 1 2 41.6V20.4Z" fill="url(#okcMark)"/>
-        <path d="M24 3.2 46 20.4H2Z" fill="#ffffff" opacity=".16"/>
-        <circle cx="24" cy="25.4" r="4.3" fill="#ffffff"/>
-        <path d="M22.1 28.4h3.8l1.1 8.4a1 1 0 0 1-1 1.1h-4a1 1 0 0 1-1-1.1Z" fill="#ffffff"/>
-      </svg>
-          <span class="brand-name">One KC Property Group</span>
+          <img class="logo-foot" src="/images/logo-stacked-white.svg" width="250" height="124" alt="One KC Property Group">
         </div>
         <p style="margin:0;max-width:38ch">A family-owned property management company renting quality homes across the Kansas City metro since 2022.</p>
       </div>
@@ -141,10 +129,16 @@
         <h4>Pages</h4>
         <ul>
           <li><a href="/">Home</a></li>
-          <li><a href="/requirements/">Application Requirements</a></li>
-          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/owners/">Owners</a></li>
           <li><a href="/about/">About Us</a></li>
           <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Residents</h4>
+        <ul>
+          <li><a href="/requirements/">Application Requirements</a></li>
+          <li><a href="/faq/">FAQ</a></li>
           <li><a href="https://renter.turbotenant.com/" rel="noopener">Resident Portal</a></li>
         </ul>
       </div>
@@ -159,6 +153,7 @@
     </div>
     <div class="footer-bottom">
       <span>&copy; <span id="year">2026</span> One KC Property Group, LLC. All rights reserved.</span>
+      <span>Photos are illustrative, not specific listings</span>
       <span class="eho">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
         Equal Housing Opportunity
@@ -174,6 +169,17 @@
   toggle.addEventListener('click', function () {
     var open = nav.classList.toggle('open');
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  var sub = document.querySelector('.has-sub');
+  var subBtn = sub.querySelector('button');
+  function setSub(open) {
+    sub.classList.toggle('open', open);
+    subBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  subBtn.addEventListener('click', function () { setSub(!sub.classList.contains('open')); });
+  document.addEventListener('click', function (e) { if (!sub.contains(e.target)) setSub(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && sub.classList.contains('open')) { setSub(false); subBtn.focus(); }
   });
 </script>
 
