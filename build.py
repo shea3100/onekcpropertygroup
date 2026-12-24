@@ -16,7 +16,7 @@ PHONE_TEL = "+19136087312"
 MAINTENANCE_EMAIL = "maintenance@onekcpropertygroup.com"
 LEASING_EMAIL = "leasing@onekcpropertygroup.com"
 
-CSS_VERSION = "17"
+CSS_VERSION = "21"
 
 # --------------------------------------------------------------------------
 # Photography — free-to-use images from Unsplash, served from their CDN.
@@ -39,13 +39,12 @@ VIDEO_STILL = ("https://images.pexels.com/videos/15887128/pexels-photo-15887128.
                "?auto=compress&cs=tinysrgb&w=1280")
 
 IMG_ENTRY = photo("1771354959667-96360bf59eab", 900)
-IMG_LIVING_ROOM = photo("1705321963943-de94bb3f0dd3", 800)
+IMG_GRAY_HOME = photo("1781797221329-c3d083ab6d99", 1200)
+IMG_EMPTY_ROOM = photo("1789352050122-9dfd9b4f869d", 1200)
+IMG_KC_SKYLINE = photo("1784398309796-5b37ff48d051", 1200)
 IMG_DUSK_HOME = photo("1570905810373-a8ae44f954cb", 1800)
-IMG_MODERN_HOME = photo("1771366260867-7e07094579d7", 1800)
-IMG_STREET = photo("1565829262357-bf9669de2295", 1800)
 IMG_INTERIOR_WIDE = photo("1616137422495-1e9e46e2aa77", 1800)
-IMG_INTERIOR_2 = photo("1616137148650-4aa14651e02b", 1000)
-IMG_CONTACT_HEAD = photo("1751050743813-03d46859896c", 1800)
+IMG_CONTACT_HEAD = photo("1714836982299-7a3b6930e2f5", 1200)
 
 # Logo files live in /images. Keep the favicon address the same if the artwork
 # changes: Google asks for a stable URL.
@@ -58,6 +57,10 @@ LOGO_FOOTER = ('<img class="logo-foot" src="/images/logo-stacked-white.svg" widt
 WINDOW = ('<svg class="win" viewBox="0 0 26 26" aria-hidden="true"><path d="M0 0h12v12H0zM14 0h12v12H14zM0 14h12v12H0zM14 14h12v12H14z"/></svg>')
 
 RESIDENT_PORTAL = "https://renter.turbotenant.com/"
+
+# Cal.com page where owners book a call. If you change the event's address in
+# Cal.com, change it here too, then rebuild.
+BOOKING_URL = "https://cal.com/onekcpropertygroup/owner-intro-call"
 
 NAV = [
     ("/", "Home"),
@@ -235,14 +238,14 @@ def shell(url_path, title, description, body):
 """
 
 
-def page_head(title, sub, image=None):
+def page_head(title, sub, image=None, buttons=""):
     photo_tag = f'<img src="{image}" alt="" loading="eager">' if image else ""
     return f"""
 <div class="page-head{"" if image else " no-photo"}">
   <div class="wrap">
     <div>
       <h1>{title}</h1>
-      <p>{sub}</p>
+      <p>{sub}</p>{buttons}
     </div>
     {photo_tag}
   </div>
@@ -250,8 +253,18 @@ def page_head(title, sub, image=None):
 """
 
 
-def closing(title, text):
-    """Night photo with call and email buttons, used at the end of most pages."""
+def closing(title, text, book=False):
+    """Night photo with call and email buttons, used at the end of most pages.
+
+    With book=True, the first button books a call instead of the email button.
+    """
+    call = f'<a class="btn btn-{"outline-light" if book else "light"}" href="tel:{PHONE_TEL}">Call {PHONE}</a>'
+    if book:
+        buttons = f"""<a class="btn btn-light" href="{BOOKING_URL}" target="_blank" rel="noopener">Introduction call</a>
+      {call}"""
+    else:
+        buttons = f"""{call}
+      <a class="btn btn-outline-light" href="mailto:{EMAIL}">Email us</a>"""
     return f"""
 <section class="night night-short">
   <img src="{IMG_DUSK_HOME}" alt="" loading="lazy">
@@ -259,8 +272,7 @@ def closing(title, text):
     <h2>{title}</h2>
     <p>{text}</p>
     <div class="btn-row">
-      <a class="btn btn-light" href="tel:{PHONE_TEL}">Call {PHONE}</a>
-      <a class="btn btn-outline-light" href="mailto:{EMAIL}">Email us</a>
+      {buttons}
     </div>
   </div>
 </section>
@@ -448,7 +460,7 @@ REQUIREMENTS = page_head(
     "Application Requirements",
     "Please read these requirements in full before submitting an application. "
     "Application fees are non-refundable.",
-    IMG_MODERN_HOME,
+    IMG_EMPTY_ROOM,
 ) + """
 <div class="wrap"><div class="facts facts-4">
   <div><b>3x</b><span>the monthly rent in verifiable gross household income.</span></div>
@@ -786,7 +798,7 @@ ABOUT = page_head(
       get reviewed quickly, maintenance requests reach a real person, and owners hear from us
       before there is a problem rather than after.</p>
     </div>
-    <div class="photo"><img src="{IMG_LIVING_ROOM}" alt="A bright living room" loading="lazy"></div>
+    <div class="photo"><img src="{IMG_KC_SKYLINE}" alt="The downtown Kansas City skyline on a clear day" loading="lazy"></div>
   </div>
 </section>
 
@@ -810,10 +822,49 @@ ABOUT = page_head(
 """
 
 
+# Fee calculator on the Owners page. Keep the numbers here in step with the
+# fees written on the page.
+OWNERS_SCRIPT = """
+<script>
+(function () {
+  var rent = document.getElementById('calc-rent');
+  var slide = document.getElementById('calc-slide');
+  var show = function (id, n) {
+    document.getElementById(id).textContent = '$' + n.toLocaleString('en-US',
+      { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  };
+  var cents = function (n) { return Math.round(n * 100) / 100; };
+  function update() {
+    var r = parseFloat(rent.value);
+    var ok = r > 0 && r <= 20000;
+    rent.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    if (!ok) {
+      ['calc-m', 'calc-k', 'calc-l'].forEach(function (id) { document.getElementById(id).textContent = '\u2013'; });
+      return;
+    }
+    var monthly = Math.max(cents(r * 0.06), 75);
+    var leasing = Math.max(cents(r * 0.5), 750);
+    show('calc-m', monthly);
+    show('calc-k', Math.max(cents(r - monthly), 0));
+    show('calc-l', leasing);
+  }
+  rent.addEventListener('input', function () { slide.value = rent.value; update(); });
+  slide.addEventListener('input', function () { rent.value = slide.value; update(); });
+  update();
+})();
+</script>
+"""
+
+
 OWNERS = page_head(
     "Property management for owners",
     "We lease, maintain and look after your rental home in Kansas City, Kansas and nearby Kansas suburbs, and keep you informed.",
-    IMG_INTERIOR_2,
+    IMG_GRAY_HOME,
+    f"""
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#call">Introduction call</a>
+        <a class="btn btn-ghost" href="#fees">See what it costs</a>
+      </div>""",
 ) + f"""
 <section>
   <div class="wrap">
@@ -822,15 +873,30 @@ OWNERS = page_head(
       <p class="lede">From the first evaluation to the monthly statement, one team handles the
       day-to-day work of your rental.</p>
     </div>
-    <dl class="services">
-      <div><dt>{WINDOW}Property evaluation</dt><dd>Once the agreement is signed, we evaluate your property in detail. We identify needed repairs, note the features that will help it rent, and talk through your financial goals.</dd></div>
-      <div><dt>{WINDOW}Marketing</dt><dd>We advertise your home on Zillow, Apartments.com and other paid rental sites, at no cost to you.</dd></div>
-      <div><dt>{WINDOW}Leasing</dt><dd>We answer every phone and email inquiry, schedule and conduct all showings, and screen prospective tenants.</dd></div>
-      <div><dt>{WINDOW}Maintenance</dt><dd>Our experienced technicians and vendors handle routine repairs and emergencies.</dd></div>
-      <div><dt>{WINDOW}Inspections</dt><dd>We complete a walk-through inspection every year, and more often if you ask.</dd></div>
-      <div><dt>{WINDOW}Accounting statements</dt><dd>Each month you receive a statement of the property's income and expenses, by email, US Mail or fax.</dd></div>
-      <div><dt>{WINDOW}Evictions</dt><dd>If it comes to that, we manage the process from start to finish: court filings, hearings, tenant communication and debt collection, with a licensed attorney where one is required.</dd></div>
-    </dl>
+    <div class="stages">
+      <div>
+        <h3>{WINDOW}Get it rented</h3>
+        <dl>
+          <div><dt>Property evaluation</dt><dd>Once the agreement is signed, we evaluate your property in detail. We identify needed repairs, note the features that will help it rent, and talk through your financial goals.</dd></div>
+          <div><dt>Marketing</dt><dd>We advertise your home on Zillow, Apartments.com and other paid rental sites, at no cost to you.</dd></div>
+          <div><dt>Leasing</dt><dd>We answer every phone and email inquiry, schedule and conduct all showings, and screen prospective tenants.</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>{WINDOW}Keep it running</h3>
+        <dl>
+          <div><dt>Maintenance</dt><dd>Our experienced technicians and vendors handle routine repairs and emergencies.</dd></div>
+          <div><dt>Inspections</dt><dd>We complete a walk-through inspection every year, and more often if you ask.</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>{WINDOW}Keep you covered</h3>
+        <dl>
+          <div><dt>Accounting statements</dt><dd>Each month you receive a statement of the property's income and expenses, by email, US Mail or fax.</dd></div>
+          <div><dt>Evictions</dt><dd>If it comes to that, we manage the process from start to finish: court filings, hearings, tenant communication and debt collection, with a licensed attorney where one is required.</dd></div>
+        </dl>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -840,7 +906,7 @@ OWNERS = page_head(
       <h2>Three simple fees</h2>
     </div>
     <div class="fees">
-      <div>
+      <div class="main-fee">
         <h3>Monthly management</h3>
         <b>6%</b>
         <span class="min">of the monthly rent, $75 minimum</span>
@@ -850,7 +916,7 @@ OWNERS = page_head(
       <div>
         <h3>Leasing</h3>
         <b>50%</b>
-        <span class="min">of the first month's rent, $400 minimum</span>
+        <span class="min">of the first month's rent, $750 minimum</span>
         <p>Taken from the tenant's first month of rent. It pays the staff who work to get your
         property rented as soon as possible.</p>
       </div>
@@ -861,12 +927,44 @@ OWNERS = page_head(
         <p>Charged once, when we set up your account.</p>
       </div>
     </div>
-    <p class="note"><strong>Example:</strong> for a home that rents for $1,800 a month, management is
-    $108 a month, the leasing fee is $900 and account setup is $100 once.</p>
+    <form class="calc" id="calc" onsubmit="return false">
+      <div>
+        <h3>What would it cost for your home?</h3>
+        <label for="calc-rent">Monthly rent</label>
+        <div class="money"><span aria-hidden="true">$</span><input id="calc-rent" type="number" inputmode="numeric" min="300" max="20000" step="1" value="1800"></div>
+        <input id="calc-slide" type="range" min="600" max="4000" step="25" value="1800" aria-label="Monthly rent slider">
+      </div>
+      <div class="costs" aria-live="polite">
+        <h4>Every month</h4>
+        <dl>
+          <div class="lead"><dt>Management fee<small>6% of the rent, $75 minimum</small></dt><dd id="calc-m">$108</dd></div>
+          <div><dt>What's left of the rent<small>After our management fee</small></dt><dd id="calc-k">$1,692</dd></div>
+        </dl>
+        <h4>One time</h4>
+        <dl>
+          <div><dt>Leasing fee<small>50% of one month's rent, $750 minimum. Only when we place a new tenant.</small></dt><dd id="calc-l">$900</dd></div>
+          <div><dt>Account setup fee<small>When we set up your account</small></dt><dd>$100</dd></div>
+        </dl>
+      </div>
+      <p>An estimate. It doesn't include repairs or optional services. Your management agreement sets the final terms.</p>
+    </form>
   </div>
 </section>
 
-<section>
+<section id="call">
+  <div class="wrap split-text book">
+    <h2>Introduction call</h2>
+    <div>
+      <p class="lede">Pick a time that suits you. We'll go over our process, answer your questions
+      and talk through what your home could rent for.</p>
+      <a class="btn btn-primary" href="{BOOKING_URL}" target="_blank" rel="noopener" aria-label="Book a call, opens Cal.com in a new tab">Book a call</a>
+      <p>Prefer to reach out directly? Call <a href="tel:{PHONE_TEL}">{PHONE}</a> or email
+      <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
   <div class="wrap split-text">
     <h2>More help when you need it</h2>
     <div>
@@ -892,7 +990,8 @@ OWNERS = page_head(
 """ + closing(
     "Let's talk about your property",
     "Tell us the address, whether it's occupied and what you'd like help with.",
-)
+    book=True,
+) + OWNERS_SCRIPT
 
 
 CONTACT = page_head(

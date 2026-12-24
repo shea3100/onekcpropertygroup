@@ -545,23 +545,62 @@ details.faq .note{margin-bottom:18px}
 .services div{padding:26px 0;border-top:1px solid var(--blue-300)}
 .services dt{font-size:1.25rem;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
 .services dd{margin:6px 0 0;max-width:56ch}
-.fees{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:24px 0}
-.fees>div{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:32px 30px}
-.fees h3{margin:0;font-size:1.15rem}
-.fees b{display:block;margin:10px 0 4px;font-size:clamp(3.2rem,5.6vw,4.4rem);line-height:1;font-weight:800;letter-spacing:-.05em;color:var(--blue-600)}
+.page-head .btn-row{margin-top:30px}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin-top:48px}
+.stages>div{border-top:3px solid var(--navy);padding-top:26px}
+.stages h3{display:flex;align-items:center;gap:12px;margin:0;font-size:1.55rem;letter-spacing:-.035em;line-height:1.2}
+.stages .win{flex:none;width:20px;height:20px}
+.stages dl{margin:12px 0 0}
+.stages dl div{padding:18px 0;border-bottom:1px solid var(--line)}
+.stages dl div:last-child{border-bottom:0}
+.stages dt{font-weight:700;color:var(--ink)}
+.stages dd{margin:4px 0 0;font-size:16px;line-height:1.6;color:var(--ink-soft)}
+.fees{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:20px;margin:28px 0 20px}
+.fees>div{display:flex;flex-direction:column;justify-content:center;background:#fff;border-radius:var(--r-lg);padding:28px 32px;box-shadow:var(--shadow-sm)}
+.fees h3{margin:0;font-size:1.1rem}
+.fees b{display:block;margin:8px 0 4px;font-size:clamp(2.6rem,4.4vw,3.4rem);line-height:1;font-weight:800;letter-spacing:-.05em;color:var(--blue-600)}
 .fees .min{font-weight:700;color:var(--ink)}
-.fees p{margin:14px 0 0;max-width:48ch}
-#fees .note{background:var(--blue-100)}
+.fees p{margin:10px 0 0;max-width:48ch;font-size:16px;line-height:1.6}
+.fees .main-fee{grid-row:1/3;padding:44px;background:var(--navy);color:#c4d6e8}
+.main-fee h3,.fees .main-fee .min{color:#fff}
+.main-fee h3{font-size:1.35rem}
+.fees .main-fee b{margin:14px 0 10px;font-size:clamp(6rem,14vw,10.5rem);line-height:.86;color:#fff}
+.fees .main-fee .min{font-size:1.2rem}
+.fees .main-fee p{font-size:1.05rem}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px clamp(28px,5vw,72px);padding:40px 44px;border-radius:var(--r-lg);background:var(--blue-100)}
+.calc h3{margin:0 0 22px;font-size:1.55rem;letter-spacing:-.035em;line-height:1.2;text-wrap:balance}
+.calc label{display:block;margin-bottom:8px;font-weight:700;color:var(--ink)}
+.money{display:flex;align-items:center;max-width:260px;border:2px solid var(--navy);border-radius:var(--r-sm);background:#fff;color:var(--ink);font-size:1.7rem;font-weight:800;letter-spacing:-.03em}
+.money:focus-within{outline:3px solid var(--blue-500);outline-offset:2px}
+.money span{padding-left:16px}
+.money input{width:100%;min-width:0;padding:10px 12px 10px 4px;border:0;outline:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;appearance:textfield;-moz-appearance:textfield}
+.money input::-webkit-outer-spin-button,.money input::-webkit-inner-spin-button{appearance:none;-webkit-appearance:none;margin:0}
+.calc input[type=range]{display:block;width:100%;height:44px;margin:8px 0 0;accent-color:var(--blue-600);cursor:pointer}
+.calc dl{margin:0}
+.calc dl div{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:14px 0;border-bottom:1px solid #b4d0ea}
+.calc dt{font-weight:700;color:var(--ink)}
+.calc dt small{display:block;max-width:36ch;margin-top:2px;font-size:15px;line-height:1.45;font-weight:400;color:var(--ink-soft)}
+.costs h4{margin:0;padding-bottom:10px;border-bottom:2px solid var(--navy);font-size:1.05rem;color:var(--blue-700)}
+.costs dl+h4{margin-top:30px}
+.calc dd{margin:0;font-size:1.25rem;font-weight:800;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.calc dl div:last-child{border-bottom:0;padding-bottom:0}
+.calc .lead dt{font-size:1.15rem}
+.calc .lead dd{font-size:clamp(1.9rem,5vw,3.2rem);line-height:1;letter-spacing:-.05em}
+.calc p{grid-column:1/-1;margin:0;font-size:14.5px;line-height:1.6;color:var(--ink-soft)}
 .split-text{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px clamp(28px,6vw,88px)}
 .split-text .lede{margin:4px 0 0}
+#call,#fees{scroll-margin-top:56px}
+.book a[href^=tel]{white-space:nowrap}
+.book .btn{margin:26px 0 22px;padding:17px 34px;font-size:17px}
+.book p{margin:0;overflow-wrap:anywhere}
 .extras{columns:2;column-gap:40px;margin:18px 0 0;padding-left:0}
 .extras li{padding:5px 0 5px 24px;break-inside:avoid;color:var(--ink);font-weight:600}
 .footer-grid{grid-template-columns:1.4fr .8fr 1.1fr 1.2fr}
 @media(max-width:980px){.footer-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:900px){.fees{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.stages,.calc{grid-template-columns:minmax(0,1fr)}.stages{gap:36px}.fees{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.fees .main-fee{grid-row:auto}}
 @media(max-width:760px){
   .services,.split-text{grid-template-columns:minmax(0,1fr)}
   .split-text{gap:14px}.split-text div+h2{margin-top:34px}
-  .fees>div{padding:26px 24px}
+  .fees>div{padding:26px 24px}.fees .main-fee{padding:32px 24px}.calc{padding:28px 22px}
 }
 @media(max-width:480px){.extras{columns:1}.footer-grid{grid-template-columns:1fr}}
