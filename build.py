@@ -16,7 +16,7 @@ PHONE_TEL = "+19136087312"
 MAINTENANCE_EMAIL = "maintenance@onekcpropertygroup.com"
 LEASING_EMAIL = "leasing@onekcpropertygroup.com"
 
-CSS_VERSION = "16"
+CSS_VERSION = "17"
 
 # --------------------------------------------------------------------------
 # Photography — free-to-use images from Unsplash, served from their CDN.
@@ -38,6 +38,7 @@ VIDEO_SMALL = _CLIP + "sd_640_360_30fps.mp4"
 VIDEO_STILL = ("https://images.pexels.com/videos/15887128/pexels-photo-15887128.jpeg"
                "?auto=compress&cs=tinysrgb&w=1280")
 
+IMG_ENTRY = photo("1771354959667-96360bf59eab", 900)
 IMG_LIVING_ROOM = photo("1705321963943-de94bb3f0dd3", 800)
 IMG_DUSK_HOME = photo("1570905810373-a8ae44f954cb", 1800)
 IMG_MODERN_HOME = photo("1771366260867-7e07094579d7", 1800)
@@ -208,6 +209,22 @@ def shell(url_path, title, description, body):
   }}
   subBtn.addEventListener('click', function () {{ setSub(!sub.classList.contains('open')); }});
   document.addEventListener('click', function (e) {{ if (!sub.contains(e.target)) setSub(false); }});
+  // Each section fades in once as it scrolls into view. Without this script,
+  // or with motion turned off, everything is simply visible.
+  if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)').matches) {{
+    var reveal = new IntersectionObserver(function (seen) {{
+      seen.forEach(function (e) {{
+        if (!e.isIntersecting) return;
+        reveal.unobserve(e.target);
+        e.target.classList.add('shown');
+      }});
+    }}, {{ rootMargin: '0px 0px -8% 0px' }});
+    document.querySelectorAll('.facts, .rule, .fam > div:not(.photo), section > .wrap:not(.rules)').forEach(function (el) {{
+      if (el.getBoundingClientRect().top < innerHeight) return;
+      el.classList.add('reveal');
+      reveal.observe(el);
+    }});
+  }}
   document.addEventListener('keydown', function (e) {{
     if (e.key === 'Escape' && sub.classList.contains('open')) {{ setSub(false); subBtn.focus(); }}
   }});
@@ -359,38 +376,41 @@ HOME = f"""
   <p>Here's the whole process, from your first look to move-in day.</p>
   <ol class="steps" id="steps">
     <li class="on"><svg viewBox="0 0 220 170" aria-hidden="true">
-      <path d="M24 86v84h160V86"/><path d="M150 64V26h18v44"/><path d="M8 88 104 34l96 54Z"/>
+      <path d="M24 86v84h160V86"/><path d="M150 64V26h18v44"/><path d="M8 88 104 34l96 54Z" class="roof"/>
       <path d="M82 76V62h44v14Z" class="w"/><path d="M40 170v-60M118 170v-60M30 110h98"/>
-      <path d="M66 170v-46h26v46" class="w"/><path d="M138 112h34v28h-34ZM155 112v28" class="w"/></svg>
+      <path d="M66 170v-46h26v46" class="door"/><path d="M138 112h34v28h-34ZM155 112v28" class="w"/></svg>
       <div class="t"><h3>Tour the home</h3><p>Find a home that fits your needs and see it in person.</p></div></li>
     <li class="on"><svg viewBox="0 0 220 170" aria-hidden="true">
-      <path d="M12 108v62h192v-62"/><path d="M58 80V58h22v22"/><path d="M2 110 32 76h152l30 34Z"/>
-      <path d="M26 122h50v26H26ZM51 122v26" class="w"/><path d="M92 170v-46h24v46" class="w"/>
+      <path d="M12 108v62h192v-62"/><path d="M58 80V58h22v22"/><path d="M2 110 32 76h152l30 34Z" class="roof"/>
+      <path d="M26 122h50v26H26ZM51 122v26" class="w"/><path d="M92 170v-46h24v46" class="door"/>
       <path d="M134 170v-42h58v42M134 142h58M134 156h58"/></svg>
       <div class="t"><h3>Apply</h3><p>Review the income, credit and pet requirements, then apply online.</p></div></li>
     <li class="on"><svg viewBox="0 0 220 170" aria-hidden="true">
-      <path d="M100 100v70h104v-70"/><path d="M92 102 118 74h74l22 28Z"/>
-      <path d="M18 64v106h88V64"/><path d="M6 66 62 28l56 38Z"/>
+      <path d="M100 100v70h104v-70"/><path d="M92 102 118 74h74l22 28Z" class="roof"/>
+      <path d="M18 64v106h88V64"/><path d="M6 66 62 28l56 38Z" class="roof"/>
       <path d="M32 78h26v24H32ZM68 78h26v24H68Z" class="w"/><path d="M34 170v-40h56v40M34 144h56M34 157h56"/>
-      <path d="M120 170v-46h24v46" class="w"/><path d="M158 118h34v24h-34Z" class="w"/></svg>
+      <path d="M120 170v-46h24v46" class="door"/><path d="M158 118h34v24h-34Z" class="w"/></svg>
       <div class="t"><h3>Review</h3><p>We usually decide in 2 to 3 business days.</p></div></li>
     <li class="on"><svg viewBox="0 0 220 170" aria-hidden="true">
-      <path d="M34 48v122h140V48"/><path d="M20 50 62 12h84l42 38Z"/><path d="M88 34V22h32v12Z" class="w"/>
+      <path d="M34 48v122h140V48"/><path d="M20 50 62 12h84l42 38Z" class="roof"/><path d="M88 34V22h32v12Z" class="w"/>
       <path d="M50 62h28v30H50ZM130 62h28v30h-28Z" class="w"/>
-      <path d="M22 116h164l-12-14H34Z"/><path d="M34 116v54M174 116v54"/>
-      <path d="M92 170v-42h26v42" class="w"/><path d="M50 128h28v24H50ZM132 128h28v24h-28Z" class="w"/></svg>
+      <path d="M22 116h164l-12-14H34Z" class="roof"/><path d="M34 116v54M174 116v54"/>
+      <path d="M92 170v-42h26v42" class="door"/><path d="M50 128h28v24H50ZM132 128h28v24h-28Z" class="w"/></svg>
       <div class="t"><h3>Move-in walkthrough</h3><p>We document the home's condition with photos and video, and share them with you.</p></div></li>
     <li class="on"><svg viewBox="0 0 220 170" aria-hidden="true">
-      <path d="M26 92v78h164V92"/><path d="M142 40V12h18v28"/><path d="M12 94 58 30h100l46 64Z"/>
+      <path d="M26 92v78h164V92"/><path d="M142 40V12h18v28"/><path d="M12 94 58 30h100l46 64Z" class="roof"/>
       <path d="M56 78V60l14-12 14 12v18ZM132 78V60l14-12 14 12v18Z" class="w"/>
       <path d="M42 112h32v28H42ZM142 112h32v28h-32Z" class="w"/>
-      <path d="M108 108a15 15 0 0 1 8 27.700l6 34.300H94l6-34.300a15 15 0 0 1 8-27.700Z" class="w"/></svg>
+      <path d="M94 170v-48h28v48" class="door"/></svg>
       <div class="t"><h3>Keys</h3><p>Pay the deposit and first month, then move in.</p></div></li>
   </ol>
 </div></section>
 
 <section class="list"><div class="wrap">
-  <h2>No surprises after you apply</h2>
+  <div>
+    <h2>No surprises after you apply</h2>
+    <div class="photo"><img src="{IMG_ENTRY}" alt="A bright entryway with wood stairs" loading="lazy"></div>
+  </div>
   <div>
     <a href="/requirements/"><h3>What it takes to qualify</h3><p>Income, credit, rental history, pets, deposits and the reasons we'd say no.</p>{WINDOW}</a>
     <a href="/faq/"><h3>Common questions</h3><p>How long review takes, when deposits are due and what shape the home will be in.</p>{WINDOW}</a>
@@ -399,7 +419,7 @@ HOME = f"""
 </div></section>
 
 <section class="fam">
-  <img src="{IMG_INTERIOR_WIDE}" alt="A bright living room that opens onto a white kitchen" loading="lazy">
+  <div class="photo"><img src="{IMG_INTERIOR_WIDE}" alt="A bright living room that opens onto a white kitchen" loading="lazy"></div>
   <div>
     <h2>The person you speak with is the person handling your home.</h2>
     <dl>
@@ -766,7 +786,7 @@ ABOUT = page_head(
       get reviewed quickly, maintenance requests reach a real person, and owners hear from us
       before there is a problem rather than after.</p>
     </div>
-    <img src="{IMG_LIVING_ROOM}" alt="A bright living room" loading="lazy">
+    <div class="photo"><img src="{IMG_LIVING_ROOM}" alt="A bright living room" loading="lazy"></div>
   </div>
 </section>
 

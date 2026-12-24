@@ -302,7 +302,8 @@ section.alt { background: var(--bg-alt); border-top: 1px solid var(--line-soft);
   align-items: center;
 }
 
-.split img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-lg); box-shadow: var(--shadow-md); }
+.split .photo { border-radius: var(--r-lg); box-shadow: var(--shadow-md); }
+.split img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 
 /* ---------- Footer ---------- */
 
@@ -370,10 +371,13 @@ footer.site-footer a:hover { color: #fff; text-decoration: underline; }
 .street h2,.list h2,.fam h2,.night h2{font-size:clamp(1.9rem,3.7vw,2.9rem);letter-spacing:-.04em;line-height:1.1;text-wrap:balance}
 .street p{margin:0}
 .steps{list-style:none;margin:52px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-.steps svg{display:block;width:100%;height:auto;stroke:var(--navy);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;fill:#fff}
-.steps .w{fill:#c3dcf4;transition:fill .5s}
-.steps .on .w{fill:#ffcf5c}
-.steps .t{border-top:2.4px solid var(--navy);padding:22px 18px 0 0}
+.steps svg{display:block;width:100%;height:auto;stroke:#3c628a;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;fill:#fff}
+.steps path{vector-effect:non-scaling-stroke}
+.steps .roof{fill:#dfeaf6}
+.steps .door{fill:#24496f}
+.steps .w{fill:#dbe7f3;transition:fill .5s}
+.steps .on .w{fill:#e3b95f}
+.steps .t{border-top:1.5px solid #3c628a;padding:22px 18px 0 0}
 .steps h3{margin:0;font-size:1.25rem}
 .steps p{margin-top:6px;font-size:15.5px;line-height:1.55}
 .list .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,88px)}
@@ -386,8 +390,9 @@ footer.site-footer a:hover { color: #fff; text-decoration: underline; }
 .list a:hover .win{fill:#ffcf5c}
 .fam{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:560px;background:var(--blue-50);padding:0}
 .fam>*{min-width:0}
-.fam img{position:absolute;left:0;top:0;width:50%;height:100%;object-fit:cover}
-.fam>div{padding:clamp(48px,6.5vw,100px) clamp(24px,6vw,96px);grid-column:2;align-self:center;max-width:760px}
+.fam .photo{position:absolute;left:0;top:0;width:50%;height:100%}
+.fam img{width:100%;height:100%;object-fit:cover}
+.fam>div:not(.photo){padding:clamp(48px,6.5vw,100px) clamp(24px,6vw,96px);grid-column:2;align-self:center;max-width:760px}
 .fam dl{margin:30px 0 0;display:grid;gap:20px}
 .fam dt{font-weight:700;color:var(--ink)}
 .fam dd{margin:2px 0 0;max-width:48ch}
@@ -400,10 +405,10 @@ footer.site-footer a:hover { color: #fff; text-decoration: underline; }
 @media(max-width:980px){
   .steps{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:40px}
   .steps li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:end}
-  .steps svg{border-bottom:2.4px solid var(--navy)}
+  .steps svg{border-bottom:1.5px solid #3c628a}
   .steps .t{border:0;padding:0}
   .list .wrap,.fam{grid-template-columns:minmax(0,1fr)}
-  .fam{min-height:0}.fam img{position:static;width:100%;height:auto;aspect-ratio:4/3}.fam>div{grid-column:1}
+  .fam{min-height:0}.fam .photo{position:static;width:100%;height:auto;aspect-ratio:4/3}.fam>div:not(.photo){grid-column:1}
   .street{margin-top:58px;padding:64px 0}
 }
 @media(max-width:640px){
@@ -439,6 +444,18 @@ nav.main-nav .has-sub.open ul{display:flex}
   .has-sub>button{width:100%;padding:12px 14px;text-align:left;border-radius:10px}
   nav.main-nav .has-sub ul{position:static;padding:0 0 0 16px;border:0;box-shadow:none}
 }
+
+/* Photos: a very slight zoom under the pointer */
+.photo{overflow:hidden}
+.photo img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.photo:hover img{transform:scale(1.03)}}
+.list .photo{margin-top:26px;border-radius:var(--r-lg)}
+.list .photo img{width:100%;aspect-ratio:3/2;object-fit:cover}
+
+/* Sections fade in once */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.reveal.shown{opacity:1;transform:none}
+@media print{.reveal{opacity:1;transform:none}}
 
 /* The window: one small symbol, taken from the logo */
 .win{fill:var(--gold);transition:fill .2s}

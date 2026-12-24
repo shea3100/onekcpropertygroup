@@ -91,7 +91,7 @@ later will overwrite your direct edit. Pick one approach per change.
 ### Stylesheet cache
 
 `CSS_VERSION` near the top of `build.py` is appended to the stylesheet link
-(`/styles.css?v=16`). If you change `styles.css`, bump that number and rebuild —
+(`/styles.css?v=17`). If you change `styles.css`, bump that number and rebuild —
 otherwise returning visitors keep seeing the old design from their browser cache.
 
 ---

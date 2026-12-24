@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=16">
+<link rel="stylesheet" href="/styles.css?v=17">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
@@ -215,6 +215,22 @@
   }
   subBtn.addEventListener('click', function () { setSub(!sub.classList.contains('open')); });
   document.addEventListener('click', function (e) { if (!sub.contains(e.target)) setSub(false); });
+  // Each section fades in once as it scrolls into view. Without this script,
+  // or with motion turned off, everything is simply visible.
+  if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var reveal = new IntersectionObserver(function (seen) {
+      seen.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        reveal.unobserve(e.target);
+        e.target.classList.add('shown');
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.facts, .rule, .fam > div:not(.photo), section > .wrap:not(.rules)').forEach(function (el) {
+      if (el.getBoundingClientRect().top < innerHeight) return;
+      el.classList.add('reveal');
+      reveal.observe(el);
+    });
+  }
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && sub.classList.contains('open')) { setSub(false); subBtn.focus(); }
   });
