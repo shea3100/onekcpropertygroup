@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=15">
+<link rel="stylesheet" href="/styles.css?v=16">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
@@ -56,22 +56,22 @@
 
 
 <div class="hero">
+  <video id="hero-video" muted loop playsinline preload="none" poster="https://images.pexels.com/videos/15887128/pexels-photo-15887128.jpeg?auto=compress&cs=tinysrgb&w=1280" aria-hidden="true" tabindex="-1">
+    <source src="https://videos.pexels.com/video-files/15887128/15887128-sd_640_360_30fps.mp4" type="video/mp4" media="(max-width: 860px)">
+    <source src="https://videos.pexels.com/video-files/15887128/15887128-hd_1280_720_30fps.mp4" type="video/mp4">
+  </video>
   <div class="wrap">
     <div class="hero-copy">
-      <span class="eyebrow">Family owned since 2022</span>
       <h1>Quality rental homes across the <em>Kansas&nbsp;City</em> metro</h1>
-      <p>We keep our process simple and our expectations clear, so you know exactly
-      what it takes to qualify before you apply.</p>
+      <p>Family owned since 2022. We keep our process simple and our expectations clear, so you
+      know exactly what it takes to qualify before you apply.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="/requirements/">See if you qualify</a>
-        <a class="btn btn-ghost" href="/faq/">Read the FAQ</a>
+        <a class="btn btn-ghost" href="/owners/">Own a rental?</a>
       </div>
     </div>
-    <div class="hero-media">
-      <img class="shot-main" src="https://images.unsplash.com/photo-1647579350413-a6ada4e480ed?auto=format&fit=crop&w=1400&q=72" alt="A rental home exterior" loading="eager">
-      <img class="shot-sub" src="https://images.unsplash.com/photo-1705321963943-de94bb3f0dd3?auto=format&fit=crop&w=800&q=72" alt="A bright living room" loading="lazy">
-    </div>
   </div>
+  <button type="button" class="video-toggle" id="hero-toggle" hidden>Pause video</button>
 </div>
 
 <div class="wrap"><div class="facts">
@@ -149,6 +149,23 @@
 </section>
 
 <script>
+// Plays the top video. It stays a still image for visitors who turn off motion
+// or save data, until they press Play.
+(function () {
+  var video = document.getElementById('hero-video');
+  var button = document.getElementById('hero-toggle');
+  var label = function () { button.textContent = video.paused ? 'Play video' : 'Pause video'; };
+  var play = function () { var p = video.play(); if (p) p.catch(label); };
+  video.muted = true;
+  video.addEventListener('play', label);
+  video.addEventListener('pause', label);
+  button.addEventListener('click', function () { video.paused ? play() : video.pause(); });
+  label();
+  button.hidden = false;
+  var saveData = navigator.connection && navigator.connection.saveData;
+  if (!saveData && !matchMedia('(prefers-reduced-motion: reduce)').matches) play();
+})();
+
 (function () {
   if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var stops = [].slice.call(document.querySelectorAll('#steps li'));
@@ -234,7 +251,7 @@
     </div>
     <div class="footer-bottom">
       <span>&copy; <span id="year">2026</span> One KC Property Group, LLC. All rights reserved.</span>
-      <span>Photos are illustrative, not specific listings</span>
+      <span>Photos and video are illustrative, not specific listings</span>
       <span class="eho">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
         Equal Housing Opportunity

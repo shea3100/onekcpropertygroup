@@ -91,7 +91,7 @@ later will overwrite your direct edit. Pick one approach per change.
 ### Stylesheet cache
 
 `CSS_VERSION` near the top of `build.py` is appended to the stylesheet link
-(`/styles.css?v=15`). If you change `styles.css`, bump that number and rebuild —
+(`/styles.css?v=16`). If you change `styles.css`, bump that number and rebuild —
 otherwise returning visitors keep seeing the old design from their browser cache.
 
 ---
@@ -106,6 +106,9 @@ top of `build.py`.
 upload your files, and change the image constants in `build.py` to point at
 them, e.g. `IMG_HOME_EXTERIOR = "/images/front-exterior.jpg"`. Real photos of
 your properties will do more for the site than any styling change.
+
+**The video at the top of the home page** is a free clip from [Pexels](https://www.pexels.com/video/15887128/),
+also linked rather than stored here. Its addresses are at the top of `build.py`.
 
 ---
 

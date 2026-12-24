@@ -16,7 +16,7 @@ PHONE_TEL = "+19136087312"
 MAINTENANCE_EMAIL = "maintenance@onekcpropertygroup.com"
 LEASING_EMAIL = "leasing@onekcpropertygroup.com"
 
-CSS_VERSION = "15"
+CSS_VERSION = "16"
 
 # --------------------------------------------------------------------------
 # Photography — free-to-use images from Unsplash, served from their CDN.
@@ -30,7 +30,14 @@ def photo(pid, w=1200, ratio=None):
         url += f"&ar={ratio}"
     return url
 
-IMG_HOME_EXTERIOR = photo("1647579350413-a6ada4e480ed", 1400)
+# Video at the top of the home page: free-to-use clip 15887128 from Pexels.
+# To use your own: put the files in /images and change these three addresses.
+_CLIP = "https://videos.pexels.com/video-files/15887128/15887128-"
+VIDEO_LARGE = _CLIP + "hd_1280_720_30fps.mp4"
+VIDEO_SMALL = _CLIP + "sd_640_360_30fps.mp4"
+VIDEO_STILL = ("https://images.pexels.com/videos/15887128/pexels-photo-15887128.jpeg"
+               "?auto=compress&cs=tinysrgb&w=1280")
+
 IMG_LIVING_ROOM = photo("1705321963943-de94bb3f0dd3", 800)
 IMG_DUSK_HOME = photo("1570905810373-a8ae44f954cb", 1800)
 IMG_MODERN_HOME = photo("1771366260867-7e07094579d7", 1800)
@@ -176,7 +183,7 @@ def shell(url_path, title, description, body):
     </div>
     <div class="footer-bottom">
       <span>&copy; <span id="year">2026</span> {SITE}. All rights reserved.</span>
-      <span>Photos are illustrative, not specific listings</span>
+      <span>Photos and video are illustrative, not specific listings</span>
       <span class="eho">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
         Equal Housing Opportunity
@@ -258,6 +265,23 @@ CTA_BAND = closing(
 # scrolls into view. Visitors who turn off motion see them lit the whole time.
 HOME_SCRIPT = """
 <script>
+// Plays the top video. It stays a still image for visitors who turn off motion
+// or save data, until they press Play.
+(function () {
+  var video = document.getElementById('hero-video');
+  var button = document.getElementById('hero-toggle');
+  var label = function () { button.textContent = video.paused ? 'Play video' : 'Pause video'; };
+  var play = function () { var p = video.play(); if (p) p.catch(label); };
+  video.muted = true;
+  video.addEventListener('play', label);
+  video.addEventListener('pause', label);
+  button.addEventListener('click', function () { video.paused ? play() : video.pause(); });
+  label();
+  button.hidden = false;
+  var saveData = navigator.connection && navigator.connection.saveData;
+  if (!saveData && !matchMedia('(prefers-reduced-motion: reduce)').matches) play();
+})();
+
 (function () {
   if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var stops = [].slice.call(document.querySelectorAll('#steps li'));
@@ -306,22 +330,22 @@ HOME_SCHEMA = '<script type="application/ld+json">\n' + json.dumps({
 
 HOME = f"""
 <div class="hero">
+  <video id="hero-video" muted loop playsinline preload="none" poster="{VIDEO_STILL}" aria-hidden="true" tabindex="-1">
+    <source src="{VIDEO_SMALL}" type="video/mp4" media="(max-width: 860px)">
+    <source src="{VIDEO_LARGE}" type="video/mp4">
+  </video>
   <div class="wrap">
     <div class="hero-copy">
-      <span class="eyebrow">Family owned since 2022</span>
       <h1>Quality rental homes across the <em>Kansas&nbsp;City</em> metro</h1>
-      <p>We keep our process simple and our expectations clear, so you know exactly
-      what it takes to qualify before you apply.</p>
+      <p>Family owned since 2022. We keep our process simple and our expectations clear, so you
+      know exactly what it takes to qualify before you apply.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="/requirements/">See if you qualify</a>
-        <a class="btn btn-ghost" href="/faq/">Read the FAQ</a>
+        <a class="btn btn-ghost" href="/owners/">Own a rental?</a>
       </div>
     </div>
-    <div class="hero-media">
-      <img class="shot-main" src="{IMG_HOME_EXTERIOR}" alt="A rental home exterior" loading="eager">
-      <img class="shot-sub" src="{IMG_LIVING_ROOM}" alt="A bright living room" loading="lazy">
-    </div>
   </div>
+  <button type="button" class="video-toggle" id="hero-toggle" hidden>Pause video</button>
 </div>
 
 <div class="wrap"><div class="facts">
