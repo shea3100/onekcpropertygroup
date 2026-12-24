@@ -581,6 +581,11 @@ details.faq .note{margin-bottom:18px}
 .fees .main-fee b{margin:14px 0 10px;font-size:clamp(6rem,14vw,10.5rem);line-height:.86;color:#fff}
 .fees .main-fee .min{font-size:1.2rem}
 .fees .main-fee p{font-size:1.05rem}
+.placement{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px clamp(28px,5vw,72px);align-items:center;margin:20px 0 0;padding:32px 44px;border:2px solid var(--blue-600);border-radius:var(--r-lg);background:#fff}
+.placement h3{margin:0 0 10px;font-size:1.4rem;line-height:1.25;letter-spacing:-.03em;text-wrap:balance}
+.placement p{margin:0;max-width:56ch;font-size:16px;line-height:1.6}
+.placement b{display:block;margin:0 0 6px;font-size:clamp(2.6rem,4.4vw,3.4rem);line-height:1;font-weight:800;letter-spacing:-.05em;color:var(--blue-600)}
+.placement .min{font-weight:700;color:var(--ink)}
 .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px clamp(28px,5vw,72px);padding:40px 44px;border-radius:var(--r-lg);background:var(--blue-100)}
 .calc h3{margin:0 0 22px;font-size:1.55rem;letter-spacing:-.035em;line-height:1.2;text-wrap:balance}
 .calc label{display:block;margin-bottom:8px;font-weight:700;color:var(--ink)}
@@ -604,6 +609,7 @@ details.faq .note{margin-bottom:18px}
 .split-text{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px clamp(28px,6vw,88px)}
 .split-text .lede{margin:4px 0 0}
 #call,#fees{scroll-margin-top:56px}
+#placement{scroll-margin-top:120px}
 .book a[href^=tel]{white-space:nowrap}
 .book .btn{margin:26px 0 22px;padding:17px 34px;font-size:17px}
 .book p{margin:0;overflow-wrap:anywhere}
@@ -613,6 +619,7 @@ details.faq .note{margin-bottom:18px}
 @media(max-width:980px){.footer-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.stages,.calc{grid-template-columns:minmax(0,1fr)}.stages{gap:36px}.fees{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.fees .main-fee{grid-row:auto}}
 @media(max-width:760px){
+  .placement{grid-template-columns:minmax(0,1fr);padding:28px 22px}
   .services,.split-text{grid-template-columns:minmax(0,1fr)}
   .split-text{gap:14px}.split-text div+h2{margin-top:34px}
   .fees>div{padding:26px 24px}.fees .main-fee{padding:32px 24px}.calc{padding:28px 22px}

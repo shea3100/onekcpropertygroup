@@ -16,7 +16,7 @@ PHONE_TEL = "+19136087312"
 MAINTENANCE_EMAIL = "maintenance@onekcpropertygroup.com"
 LEASING_EMAIL = "leasing@onekcpropertygroup.com"
 
-CSS_VERSION = "22"
+CSS_VERSION = "24"
 
 # --------------------------------------------------------------------------
 # Photography — free-to-use images from Unsplash, served from their CDN.
@@ -908,6 +908,8 @@ OWNERS = page_head(
   <div class="wrap">
     <div class="section-head">
       <h2>Three simple fees</h2>
+      <p class="lede">These are our full management fees. Only need a tenant placement service?
+      <a href="#placement">See how it works</a>.</p>
     </div>
     <div class="fees">
       <div class="main-fee">
@@ -952,6 +954,18 @@ OWNERS = page_head(
       </div>
       <p>An estimate. It doesn't include repairs or optional services. Your management agreement sets the final terms.</p>
     </form>
+    <div class="placement" id="placement">
+      <div>
+        <h3>Only need a tenant? We offer tenant placement on its own.</h3>
+        <p>We advertise your home, answer inquiries, conduct the showings, screen applicants with
+        background and credit checks, and assist with the lease signing. After move-in, you manage the
+        home yourself, with no monthly management fee.</p>
+      </div>
+      <div>
+        <b>50%</b>
+        <span class="min">of the first month's rent, $750 minimum</span>
+      </div>
+    </div>
   </div>
 </section>
 
