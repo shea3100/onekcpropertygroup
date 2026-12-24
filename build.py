@@ -182,7 +182,7 @@ def shell(url_path, title, description, body):
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; <span id="year">2026</span> {SITE}. All rights reserved.</span>
+      <span>&copy; <span id="year">2027</span> {SITE}. All rights reserved.</span>
       <span>Photos and video are illustrative, not specific listings</span>
       <span class="eho">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
@@ -193,7 +193,7 @@ def shell(url_path, title, description, body):
 </footer>
 
 <script>
-  document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('year').textContent = Math.max(2027, new Date().getFullYear());
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('main-nav');
   toggle.addEventListener('click', function () {{
