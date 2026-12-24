@@ -9,6 +9,7 @@ import json
 import os
 
 SITE = "One KC Property Group, LLC"
+SITE_NAME = "One KC Property Group"
 EMAIL = "support@onekcpropertygroup.com"
 PHONE = "(913) 608-7312"
 PHONE_TEL = "+19136087312"
@@ -86,6 +87,9 @@ def shell(url_path, title, description, body):
         cls = ' class="active"' if href == url_path else ""
         return '        <li><a href="{}"{}>{}</a></li>'.format(href, cls, label)
 
+    # The home page leads with the company name; other pages lead with the topic.
+    full_title = title if url_path == "/" else f"{title} | {SITE_NAME}"
+
     nav_items = "\n".join(nav_link(href, label) for href, label in NAV)
 
     return f"""<!DOCTYPE html>
@@ -93,9 +97,10 @@ def shell(url_path, title, description, body):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} | One KC Property Group</title>
+<title>{full_title}</title>
 <meta name="description" content="{description}">
-<meta property="og:title" content="{title} | One KC Property Group">
+<meta property="og:title" content="{full_title}">
+<meta property="og:site_name" content="{SITE_NAME}">
 <meta property="og:description" content="{description}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{canonical(url_path)}">
@@ -276,16 +281,27 @@ HOME_SCRIPT = """
 </script>
 """
 
-# Tells Google the company name and which logo to use. Home page only.
+# Tells Google the site name to show in results, the company details and which
+# logo to use. Home page only.
 HOME_SCHEMA = '<script type="application/ld+json">\n' + json.dumps({
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "One KC Property Group",
-    "legalName": SITE,
-    "url": SITE_URL + "/",
-    "logo": SITE_URL + "/images/logo-square.png",
-    "email": EMAIL,
-    "telephone": PHONE_TEL,
+    "@graph": [
+        {
+            "@type": "WebSite",
+            "name": SITE_NAME,
+            "alternateName": ["One KC", "onekcpropertygroup.com"],
+            "url": SITE_URL + "/",
+        },
+        {
+            "@type": "Organization",
+            "name": SITE_NAME,
+            "legalName": SITE,
+            "url": SITE_URL + "/",
+            "logo": SITE_URL + "/images/logo-square.png",
+            "email": EMAIL,
+            "telephone": PHONE_TEL,
+        },
+    ],
 }, indent=2) + "\n</script>\n"
 
 HOME = f"""
@@ -896,7 +912,7 @@ CONTACT = page_head(
 
 # (url path, output file, legacy .html filename, title, description, body)
 PAGES = [
-    ("/", "index.html", None, "Home",
+    ("/", "index.html", None, "One KC Property Group | Rental Homes in Kansas City",
      "One KC Property Group, LLC — a family-owned property management company renting quality homes across the Kansas City metro since 2022.",
      HOME),
     ("/requirements/", "requirements/index.html", "requirements.html", "Application Requirements",
