@@ -896,7 +896,7 @@ OWNERS = page_head(
       <div>
         <h3>{WINDOW}Keep you covered</h3>
         <dl>
-          <div><dt>Accounting statements</dt><dd>Each month you receive a statement of the property's income and expenses, by email, US Mail or fax.</dd></div>
+          <div><dt>Accounting statements</dt><dd>Each month you receive a statement of the property's income and expenses by email, or by US Mail if you prefer.</dd></div>
           <div><dt>Evictions</dt><dd>If it comes to that, we manage the process from start to finish: court filings, hearings, tenant communication and debt collection, with a licensed attorney where one is required.</dd></div>
         </dl>
       </div>
@@ -920,11 +920,10 @@ OWNERS = page_head(
         financial expectations.</p>
       </div>
       <div>
-        <h3>Leasing</h3>
+        <h3>Leasing fee</h3>
         <b>50%</b>
-        <span class="min">of the first month's rent, $750 minimum</span>
-        <p>Taken from the tenant's first month of rent. It pays the staff who work to get your
-        property rented as soon as possible.</p>
+        <span class="min">of the first month's rent, with a minimum fee of $750</span>
+        <p>Charged only upon successful placement of a new tenant.</p>
       </div>
       <div>
         <h3>Account setup</h3>
@@ -948,7 +947,7 @@ OWNERS = page_head(
         </dl>
         <h4>One time</h4>
         <dl>
-          <div><dt>Leasing fee<small>50% of one month's rent, $750 minimum. Only when we place a new tenant.</small></dt><dd id="calc-l">$900</dd></div>
+          <div><dt>Leasing fee<small>50% of the first month's rent, with a minimum fee of $750. Charged only upon successful placement of a new tenant.</small></dt><dd id="calc-l">$900</dd></div>
           <div><dt>Account setup fee<small>When we set up your account</small></dt><dd>$100</dd></div>
         </dl>
       </div>
@@ -963,7 +962,7 @@ OWNERS = page_head(
       </div>
       <div>
         <b>50%</b>
-        <span class="min">of the first month's rent, $750 minimum</span>
+        <span class="min">of the first month's rent, with a minimum fee of $750</span>
       </div>
     </div>
   </div>
