@@ -16,7 +16,7 @@ PHONE_TEL = "+19136087312"
 MAINTENANCE_EMAIL = "maintenance@onekcpropertygroup.com"
 LEASING_EMAIL = "leasing@onekcpropertygroup.com"
 
-CSS_VERSION = "21"
+CSS_VERSION = "22"
 
 # --------------------------------------------------------------------------
 # Photography — free-to-use images from Unsplash, served from their CDN.
@@ -299,7 +299,11 @@ HOME_SCRIPT = """
 (function () {
   var video = document.getElementById('hero-video');
   var button = document.getElementById('hero-toggle');
-  var label = function () { button.textContent = video.paused ? 'Play video' : 'Pause video'; };
+  var icon = button.querySelector('path');
+  var label = function () {
+    button.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
+    icon.setAttribute('d', video.paused ? 'M4 2l10 6-10 6z' : 'M4 2h3v12H4zM9 2h3v12H9z');
+  };
   var play = function () { var p = video.play(); if (p) p.catch(label); };
   video.muted = true;
   video.addEventListener('play', label);
@@ -374,7 +378,7 @@ HOME = f"""
       </div>
     </div>
   </div>
-  <button type="button" class="video-toggle" id="hero-toggle" hidden>Pause video</button>
+  <button type="button" class="video-toggle" id="hero-toggle" aria-label="Pause video" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z"/></svg></button>
 </div>
 
 <div class="wrap"><div class="facts">

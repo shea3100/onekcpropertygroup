@@ -262,28 +262,42 @@ nav.main-nav a.external::after {
 .hero h1 em { font-style: normal; color: var(--blue-600); }
 .hero p { margin: 0 0 32px; max-width: 40ch; font-size: 1.15rem; color: var(--ink-soft); text-wrap: pretty; }
 
+/* The tap area is 44px; the circle people see is 30px. */
 .video-toggle {
   position: absolute;
-  right: max(20px, 2vw);
-  bottom: 20px;
-  min-height: 44px;
-  padding: 0 18px;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border: 0;
-  border-radius: 999px;
-  background: rgba(10, 36, 64, .78);
+  background: none;
   color: #fff;
-  font: 600 14px "Plus Jakarta Sans", sans-serif;
   cursor: pointer;
 }
 
-.video-toggle:hover { background: var(--navy); }
+.video-toggle[hidden] { display: none; }
+
+.video-toggle svg {
+  box-sizing: border-box;
+  width: 30px;
+  height: 30px;
+  padding: 9px;
+  border-radius: 50%;
+  background: rgba(10, 36, 64, .5);
+  fill: currentColor;
+}
+
+.video-toggle:hover svg, .video-toggle:focus-visible svg { background: var(--navy); }
 
 @media (max-width: 860px) {
   .hero { display: block; min-height: 0; padding: 0 0 44px; }
   .hero video { position: static; display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; }
   .hero::after { display: none; }
   .hero .wrap { padding-top: 32px; }
-  .video-toggle { top: 12px; right: 12px; bottom: auto; }
+  .video-toggle { top: 4px; right: 4px; bottom: auto; }
 }
 
 /* ---------- Sections ---------- */

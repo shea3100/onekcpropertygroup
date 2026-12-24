@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=21">
+<link rel="stylesheet" href="/styles.css?v=22">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
@@ -71,7 +71,7 @@
       </div>
     </div>
   </div>
-  <button type="button" class="video-toggle" id="hero-toggle" hidden>Pause video</button>
+  <button type="button" class="video-toggle" id="hero-toggle" aria-label="Pause video" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z"/></svg></button>
 </div>
 
 <div class="wrap"><div class="facts">
@@ -157,7 +157,11 @@
 (function () {
   var video = document.getElementById('hero-video');
   var button = document.getElementById('hero-toggle');
-  var label = function () { button.textContent = video.paused ? 'Play video' : 'Pause video'; };
+  var icon = button.querySelector('path');
+  var label = function () {
+    button.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
+    icon.setAttribute('d', video.paused ? 'M4 2l10 6-10 6z' : 'M4 2h3v12H4zM9 2h3v12H9z');
+  };
   var play = function () { var p = video.play(); if (p) p.catch(label); };
   video.muted = true;
   video.addEventListener('play', label);
